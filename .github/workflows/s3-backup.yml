@@ -24,6 +24,9 @@ jobs:
           cache: npm
 
       - name: Build the website
+        env:
+          # Lambda Function URL for the contact form (set in GitHub: Settings > Secrets and variables > Actions > Variables)
+          PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
         run: |
           npm ci
           npm run build

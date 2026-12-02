@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { ContactField } from '../../data/contactFields';
 
-type Rules = { maxFiles: number; maxMB: number; accept: string; label: string };
+type Rules = { maxFiles: number; maxMB: number; maxTotalMB: number; accept: string; label: string };
 type Props = { endpoint: string; locations: string[]; extraFields?: ContactField[]; rules: Rules };
 type State = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -11,6 +11,8 @@ const field =
 export default function ContactForm({ endpoint, locations, extraFields = [], rules }: Props) {
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState('');
+  const startedAt = useRef(Date.now()); // bot trap: forms sent within seconds are dropped by the server
+  useEffect(() => { startedAt.current = Date.now(); }, []);
   const [state, setState] = useState<State>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -18,14 +20,12 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
-    fd.delete('attachments');
-    files.forEach((f) => fd.append('attachments', f, f.name));
-    const data = Object.fromEntries(fd) as Record<string, string>;
+    const str = (k: string) => String(fd.get(k) ?? '');
     const next: Record<string, string> = {};
-    if (!data.name?.trim()) next.name = 'Please enter your name.';
-    if (!/^\S+@\S+\.\S+$/.test(data.email ?? '')) next.email = 'Please enter a valid email, like name@example.com.';
-    if (!data.message?.trim()) next.message = 'Please tell us how we can help.';
-    for (const f of extraFields) if (f.required && !String(fd.get(f.name) ?? '').trim()) next[f.name] = 'This field is required.';
+    if (!str('name').trim()) next.name = 'Please enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(str('email'))) next.email = 'Please enter a valid email, like name@example.com.';
+    if (!str('message').trim()) next.message = 'Please tell us how we can help.';
+    for (const f of extraFields) if (f.required && !fd.getAll(f.name).join('').trim()) next[f.name] = 'This field is required.';
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -35,8 +35,30 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     }
     setState('sending');
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
-      if (!res.ok) throw new Error('bad status');
+      const post = async (body: unknown) => {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('bad status');
+        return res.json();
+      };
+      // 1. Files go straight to private storage with one-time upload links.
+      let uploads: string[] = [];
+      if (files.length) {
+        const signed = await post({ action: 'presign', files: files.map((f) => ({ name: f.name, type: f.type, size: f.size })) });
+        await Promise.all(signed.uploads.map(async (u: { url: string; key: string; type: string }, i: number) => {
+          const put = await fetch(u.url, { method: 'PUT', headers: { 'Content-Type': u.type }, body: files[i] });
+          if (!put.ok) throw new Error('upload failed');
+        }));
+        uploads = signed.uploads.map((u: { key: string }) => u.key);
+      }
+      // 2. Then the message itself.
+      await post({
+        action: 'submit',
+        fields: { name: str('name'), phone: str('phone'), email: str('email'), location: str('location'), message: str('message') },
+        answers: extraFields.map((f) => ({ label: f.label, value: fd.getAll(f.name).join(', ') })),
+        uploads,
+        website: str('website'), // hidden trap field: must stay empty
+        startedAt: startedAt.current,
+      });
       setState('sent');
       form.reset();
       setFiles([]);
@@ -49,8 +71,10 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     const picked = Array.from(list ?? []);
     const all = [...files, ...picked];
     const tooBig = all.find((f) => f.size > rules.maxMB * 1024 * 1024);
+    const totalMB = all.reduce((n, f) => n + f.size, 0) / 1024 / 1024;
     if (all.length > rules.maxFiles) setFileError(`You can attach up to ${rules.maxFiles} files.`);
     else if (tooBig) setFileError(`"${tooBig.name}" is larger than ${rules.maxMB} MB.`);
+    else if (totalMB > rules.maxTotalMB) setFileError(`Files can be ${rules.maxTotalMB} MB in total.`);
     else { setFileError(''); setFiles(all); }
     const input = document.getElementById('cf-files') as HTMLInputElement | null;
     if (input) input.value = '';
@@ -67,6 +91,11 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6 sm:grid-cols-2">
+      {/* Bot trap. People never see or reach this field; bots fill it in. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
+        <label htmlFor="cf-website">Leave this field empty</label>
+        <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <div className="sm:col-span-1">
         <label htmlFor="cf-name" className="text-sm font-semibold">Name</label>
         <input id="cf-name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'cf-name-err' : undefined} />

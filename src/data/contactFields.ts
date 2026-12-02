@@ -15,6 +15,7 @@ export const contactFields: ContactField[] = [];
 export const attachmentRules = {
   maxFiles: 5,
   maxMB: 10,
+  maxTotalMB: 25,
   accept: '.pdf,.jpg,.jpeg,.png,.heic,.doc,.docx',
   label: 'PDF, JPG, PNG, HEIC, DOC or DOCX',
 };
