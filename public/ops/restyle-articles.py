@@ -8,6 +8,7 @@ Safe by default: PREVIEW only. Add --apply to write. A backup of each file is sa
 Run it from the server. It needs add-related-links.py in the same folder.
 """
 import os, re, sys, shutil, argparse, importlib.util
+import html as _h2
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("rel", os.path.join(HERE, "add-related-links.py"))
 src = open(os.path.join(HERE, "add-related-links.py"), encoding="utf-8").read().split("ap = argparse")[0]
@@ -16,6 +17,8 @@ ROOT = rel.ROOT
 TEMPLATE = os.path.join(os.path.dirname(HERE), "ops", "article-shell", "index.html")
 BACKUP = os.path.expanduser("~/backup-legacy-pre-restyle")
 TOPIC = {k: v for k, v in zip("wmaoevkg", ["Women’s health", "Men’s pelvic health", "Bladder and bowel", "Orthopedic and running", "Ehlers-Danlos and hypermobility", "Dizziness and vestibular", "Children and development", "General care"])}
+
+TITLES = {'10-reasons-to-see-a-pelvic-health-physical-therapist-after-c-section': '10 Reasons to See a Pelvic PT After C-Section', '106-2': 'Abdominophrenic Dyssynergia: A Case Study', '5-exercises-to-re-establish-core-strength-after-vaginal-delivery-or-c-section': '5 Core Exercises After Birth or C-Section', '8-things-you-should-know-about-trigger-point-dry-needling-intramuscular-manual-therapy-tpdn': 'Trigger Point Dry Needling: 8 Things to Know', 'attention-male-cyclists-10-signs-its-time-to-speak-to-a-pelvic-floor-pt': 'Male Cyclists: 10 Signs to See a Pelvic PT', 'dry-needling-for-tight-neck-muscles-near-me-targeted-relief-for-chronic-neck-pain-stiffness': 'Dry Needling for Tight Neck Muscles', 'e-sports-preventing-orthopedic-injuries-and-improving-performance-in-video-games': 'E-Sports: Preventing Orthopedic Injuries', 'how-can-pediatric-physical-therapy-help-children-with-core-strength': 'Pediatric PT and Core Strength in Children', 'osgood-schlatters-disease-the-role-of-physical-therapy-in-recovery': 'Osgood-Schlatter’s Disease and PT', 'pain-with-sex-during-menopause-understanding-and-overcoming-intimacy-challenges': 'Pain with Sex During Menopause', 'physical-therapy-telehealth-visits-what-can-be-accomplished': 'Physical Therapy Telehealth Visits', 'postnatal-core-separation-assessment-on-the-uws-restoring-your-abdominal-strength-after-childbirth': 'Postnatal Core Separation Assessment', 'running-strong-through-the-trimesters-a-therapists-perspective': 'Running Strong Through the Trimesters', 'sharp-tailbone-pain-when-sitting-how-upper-east-side-physical-therapy-restores-comfort': 'Sharp Tailbone Pain When Sitting?', 'the-female-pelvic-floor-adapted-from-herman-and-wallace-institute': 'The Female Pelvic Floor'}
 
 def widget(h, name):
     m = re.search(r'<div class="elementor-element [^"]*elementor-widget-%s[^"]*"[^>]*>' % name, h)
@@ -49,6 +52,25 @@ def dedupe(body, feat):
         body = re.sub(r"<(figure|p|div)\b[^>]*>\s*(<br\s*/?>\s*)*</\1>", "", body)
     return body, removed[0]
 
+def make_desc(body, old_desc):
+    import html as _h
+    text = _h.unescape(re.sub(r"<[^>]+>", " ", body)); text = re.sub(r"\s+", " ", text).strip()
+    od = _h.unescape(old_desc or "").strip()
+    if 110 <= len(od) <= 160 and text[:50].lower() not in od.lower(): return _h.escape(od, quote=True), "kept"
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if len(x.strip()) > 25 and not x.strip().startswith(("“", '"', "‘"))]
+    out = ""
+    for x in sents:
+        cand = (out + " " + x).strip()
+        if len(cand) > 160: break
+        out = cand
+        if len(out) >= 110: break
+    if len(out) < 110:
+        nxt = next((x for x in sents if x not in out), "")
+        out = (out + " " + nxt).strip()[:157].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+    if not 110 <= len(out) <= 160:
+        out = (sents[0] if sents else text)[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return _h.escape(out, quote=True), "new"
+
 def build(slug, i, old):
     body = widget(old, "theme-post-content")
     if not body or len(re.sub(r"<[^>]+>", "", body).strip()) < 300: return None, "NO BODY"
@@ -65,9 +87,10 @@ def build(slug, i, old):
     canon = "https://zionpt.com/%s/" % slug
     t = t.replace('<meta name="robots" content="noindex">', "")
     t = t.replace("https://zionpt.com/ops/article-shell/", canon)
-    t = t.replace("__TITLE__", title.group(1)).replace("__H1__", re.sub(r"<[^>]+>", "", h1.group(1)).strip() or title.group(1))
-    if desc and desc.group(1).strip(): t = t.replace("__DESC__", desc.group(1))
-    else: t = re.sub(r'<meta (name="description"|property="og:description"|name="twitter:description") content="__DESC__" ?/?>', "", t)
+    newt = (TITLES[slug] + " | Zion PT") if slug in TITLES else rel.new_title(title.group(1))
+    t = t.replace("__TITLE__", newt).replace("__H1__", re.sub(r"<[^>]+>", "", h1.group(1)).strip() or title.group(1))
+    dtext, dstate = make_desc(body, desc.group(1) if desc else "")
+    t = t.replace("__DESC__", dtext)
     slug_, title_, g = rel.ARTICLES[i]
     sv = rel.service_for(slug_, title_, g)
     picks = rel.related(i)
@@ -82,7 +105,7 @@ def build(slug, i, old):
     if not feat: t = t.replace('<div class="article-hero', '<div hidden class="article-hero', 1)
     t = t.replace("__BODY__", body)
     t = t.replace("</head>", ld + "</head>", 1)
-    return t, "ok (body %d chars, featured image %s, repeated images removed %d, schema blocks %d)" % (len(body), "yes" if feat else "no", dups, len(re.findall("ld\\+json", ld)))
+    return t, "ok | title: %s | description %s (%d chars): %s | body %d chars, image %s, repeats removed %d, schema %d" % (_h2.unescape(newt), dstate, len(_h2.unescape(dtext)), _h2.unescape(dtext)[:70], len(body), "yes" if feat else "no", dups, len(re.findall("ld\\+json", ld)))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); ap.add_argument("--restore", action="store_true"); ap.add_argument("--only", action="append")

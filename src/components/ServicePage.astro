@@ -110,13 +110,13 @@ if (city && loc) ld.push({ '@context': 'https://schema.org', '@type': 'Physiothe
     <section class="bg-cream-100 py-20 sm:py-28">
       <div class="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div>
-          <Reveal client:visible><p class="eyebrow">{city ? 'Your clinic' : 'Our clinics'}</p></Reveal>
+          <Reveal client:visible><p class="eyebrow">{city ? 'Your clinic' : 'Where we offer this'}</p></Reveal>
           <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">{city ? <>{s.title} in <span class="text-gold-700">{city.name}</span></> : s.local.title}</h2></Reveal>
           <Reveal client:visible delay={0.14}>
             <p class="mt-6 max-w-xl text-lg text-ink-muted">{s.local.text}</p>
             {!city && (
               <ul class="mt-8 flex flex-wrap gap-2">
-                {citiesFor(s.slug).map((c) => <li><a href={`${base}/${c.slug}`} class="inline-flex rounded-md border border-sand-300 bg-cream-50 px-3.5 py-1.5 text-sm text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50">{c.name}</a></li>)}
+                {citiesFor(s.slug).map((c) => <li><a href={`/locations/${c.slug}/`} class="inline-flex rounded-md border border-sand-300 bg-cream-50 px-3.5 py-1.5 text-sm text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50">{c.name}</a></li>)}
               </ul>
             )}
             {city && (
@@ -133,11 +133,11 @@ if (city && loc) ld.push({ '@context': 'https://schema.org', '@type': 'Physiothe
             return (
             <li class="flex">
               <Reveal client:visible delay={(i % 2) * 0.08} className="flex w-full">
-                <a href={`${base}/${c.slug}`} aria-current={current ? 'page' : undefined} class={`group flex w-full flex-col rounded-xl border p-6 transition-all duration-500 hover:-translate-y-1 motion-reduce:hover:translate-y-0 ${current ? 'border-gold-500 bg-forest-900 text-cream-50' : 'border-sand-300/70 bg-cream-50 hover:border-gold-500/70'}`}>
+                <a href={city ? `${base}/${c.slug}` : `/locations/${c.slug}/`} aria-current={current ? 'page' : undefined} class={`group flex w-full flex-col rounded-xl border p-6 transition-all duration-500 hover:-translate-y-1 motion-reduce:hover:translate-y-0 ${current ? 'border-gold-500 bg-forest-900 text-cream-50' : 'border-sand-300/70 bg-cream-50 hover:border-gold-500/70'}`}>
                   <p class={`eyebrow ${current ? '!text-gold-300' : ''}`}>{l.area}</p>
                   <h3 class={`mt-3 text-2xl ${current ? 'text-cream-50' : 'text-forest-900 group-hover:text-gold-700'}`}>{l.name}</h3>
                   <address class={`mt-3 flex-1 not-italic ${current ? 'text-sand-200' : 'text-ink-muted'}`}>{l.lines.join(', ')}</address>
-                  <span class={`mt-5 inline-flex items-center gap-2 text-sm font-medium ${current ? 'text-gold-300' : 'text-forest-900'}`}>{current ? 'You are here' : 'View this clinic'} <span aria-hidden="true">→</span></span>
+                  <span class={`mt-5 inline-flex items-center gap-2 text-sm font-medium ${current ? 'text-gold-300' : 'text-forest-900'}`}>{current ? 'You are here' : city ? 'View this clinic' : `Call ${site.phone} · office details`} <span aria-hidden="true">→</span></span>
                 </a>
               </Reveal>
             </li>

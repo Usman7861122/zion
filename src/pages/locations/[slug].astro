@@ -29,7 +29,7 @@ const ld = {
   address: { '@type': 'PostalAddress', streetAddress: loc.lines[0].split(',')[0], addressLocality: loc.lines[1].split(',')[0], addressRegion: loc.lines[1].split(', ')[1]?.split(' ')[0], postalCode: loc.lines[1].split(' ').pop() },
   openingHoursSpecification: p.hours.filter((d) => d.open).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: d.open, closes: d.close })),
 };
-const serviceHref = (slug: string) => `/services/${slug}/${p.slug}`;
+const serviceHref = (slug: string) => `/services/${slug}/`;
 ---
 <BaseLayout title={p.metaTitle} description={p.metaDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
