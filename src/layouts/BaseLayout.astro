@@ -45,6 +45,7 @@ if (path === '/') {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
     {schema.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/Singolare-Light.latin.woff2" as="font" type="font/woff2" crossorigin />

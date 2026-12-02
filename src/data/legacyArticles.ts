@@ -26,7 +26,7 @@ export const legacyArticles: { slug: string; title: string; group: LegacyGroup }
   { slug: 'autism-spectrum-disorder-asd', title: "Autism Spectrum Disorder (ASD)", group: 'k' },
   { slug: 'benign-paroxysmal-positional-vertigo-bppv', title: "Benign Paroxysmal Positional Vertigo (BPPV)", group: 'v' },
   { slug: 'blood-flow-restriction-training', title: "Blood Flow Restriction Training", group: 'o' },
-  { slug: 'cerebral-palsy-cp-awareness', title: "Cerebral Palsy (CP) Awareness", group: 'k' },
+  { slug: 'cerebal-palsy-cp-awareness', title: "Cerebral Palsy (CP) Awareness", group: 'k' },
   { slug: 'developmental-coordination-disorder', title: "Developmental Coordination Disorder", group: 'k' },
   { slug: 'dry-needling-for-tight-neck-muscles-near-me-targeted-relief-for-chronic-neck-pain-stiffness', title: "Dry Needling for Tight Neck Muscles Near Me: Targeted Relief for Chronic Neck Pain & Stiffness", group: 'o' },
   { slug: 'e-sports-preventing-orthopedic-injuries-and-improving-performance-in-video-games', title: "E-Sports: Preventing Orthopedic Injuries and Improving Performance in Video Games", group: 'o' },
