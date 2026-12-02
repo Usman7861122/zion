@@ -25,7 +25,7 @@ const embed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=15&ou
 const apple = `https://maps.apple.com/?q=${encodeURIComponent(addr)}`;
 const dayMap: Record<string, string> = { Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su' };
 const ld = {
-  '@context': 'https://schema.org', '@type': ['MedicalClinic', 'Physiotherapy'], medicalSpecialty: 'Physiotherapy', url: new URL(`/locations/${p.slug}`, Astro.site).href, name: `Zion Physical Therapy, ${p.name}`, telephone: p.phone, faxNumber: p.fax, image: p.photos[0].src,
+  '@context': 'https://schema.org', '@type': ['MedicalClinic', 'Physiotherapy'], medicalSpecialty: 'Physiotherapy', url: new URL(`/locations/${p.slug}/`, Astro.site).href, hasMap: mapsUrl(loc), areaServed: { '@type': 'City', name: `${p.name}` }, parentOrganization: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href }, name: `Zion Physical Therapy, ${p.name}`, telephone: p.phone, faxNumber: p.fax, image: new URL(p.photos[0].src, Astro.site).href,
   address: { '@type': 'PostalAddress', streetAddress: loc.lines[0].split(',')[0], addressLocality: loc.lines[1].split(',')[0], addressRegion: loc.lines[1].split(', ')[1]?.split(' ')[0], postalCode: loc.lines[1].split(' ').pop() },
   openingHoursSpecification: p.hours.filter((d) => d.open).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: d.open, closes: d.close })),
 };
@@ -37,13 +37,13 @@ const serviceHref = (slug: string) => `/services/${slug}/${p.slug}`;
   <main id="content" class="pb-14 lg:pb-0">
     <!-- Hero -->
     <section class="relative isolate mt-[72px] overflow-hidden bg-forest-950 pb-20 pt-20 text-cream-50 sm:pb-28 sm:pt-28 lg:mt-[120px]">
-      <img src={p.photos[0].src} alt="" width="1800" height="1013" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover" />
+      <img src={p.photos[0].src} alt={p.photos[0].alt} width="1800" height="1013" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover" />
       <div aria-hidden="true" class="absolute inset-0 -z-10 bg-forest-950/80"></div>
       <CornerMark />
       <div class="container-x relative">
         <nav aria-label="Breadcrumb" class="text-sm text-sand-200"><a href="/" class="hover:text-gold-300">Home</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <a href="/#locations" class="hover:text-gold-300">Locations</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <span>{p.name}</span></nav>
         <p class="eyebrow-dark mt-10">{loc.area}</p>
-        <h1 class="mt-5 max-w-4xl text-5xl sm:text-7xl">Physical therapy on the <span class="text-gold-300">{p.name}</span></h1>
+        <h1 class="mt-5 max-w-4xl text-5xl sm:text-7xl">Physical therapy {p.hss ? 'on the' : 'in'} <span class="text-gold-300">{p.name}</span></h1>
         <address class="mt-7 text-xl font-light not-italic text-sand-200">{addr}</address>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href={mapsUrl(loc)} class="btn-gold min-w-[12.5rem] justify-center">Get directions</a>

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* Singolare = the live site's font. Files live in /public/fonts */
-@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Bold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Black.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Light.latin.woff2") format("woff2"), url("/fonts/Singolare-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Regular.latin.woff2") format("woff2"), url("/fonts/Singolare-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Bold.latin.woff2") format("woff2"), url("/fonts/Singolare-Bold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Singolare"; src: url("/fonts/Singolare-Black.latin.woff2") format("woff2"), url("/fonts/Singolare-Black.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* Brand colors taken from zionpt.com, refined into a scale */
 @theme {

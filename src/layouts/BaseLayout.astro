@@ -2,9 +2,27 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import CookieConsent from '../components/islands/CookieConsent.tsx';
+import { seoMeta } from '../data/seoMeta';
 interface Props { title?: string; description?: string; noindex?: boolean }
-const { title = `${site.name} | Premier Orthopedic & Pelvic Health Care`, description = site.description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const props = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const over = seoMeta[path] ?? {};
+const title = over.title ?? props.title ?? `${site.name} | Premier Orthopedic & Pelvic Health Care`;
+const description = over.description ?? props.description ?? site.description;
+const noindex = props.noindex ?? false;
+const canonical = new URL(path === '/' ? '/' : path + '/', Astro.site);
+const abs = (u: string) => new URL(u, Astro.site).href;
+const ogImage = abs('/images/hero/hero.webp');
+const pageName = title.split(' | ')[0];
+const graphPages: Record<string, string> = { '/contact': 'ContactPage', '/team': 'CollectionPage', '/blog': 'CollectionPage', '/patient-resources': 'WebPage', '/testimonials': 'WebPage', '/accessibility': 'WebPage', '/privacy-policy': 'WebPage', '/terms-conditions': 'WebPage', '/notice-of-privacy-practices': 'WebPage' };
+const schema: any[] = [];
+if (path === '/') {
+  schema.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': abs('/#organization'), name: site.name, url: abs('/'), logo: abs('/logos/zion-logo.png'), telephone: '+1-212-353-8693' });
+  schema.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#website'), name: site.name, url: abs('/'), publisher: { '@id': abs('/#organization') } });
+} else if (graphPages[path]) {
+  schema.push({ '@context': 'https://schema.org', '@type': graphPages[path], name: pageName, url: canonical.href, description, isPartOf: { '@id': abs('/#website') } });
+  schema.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: pageName, item: canonical.href } ] });
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -21,10 +39,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={new URL('/images/hero/hero.webp', Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {schema.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/Singolare-Light.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/Singolare-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Singolare-Light.latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Singolare-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold-300 focus:px-4 focus:py-3 focus:text-forest-950">Skip to content</a>

@@ -33,7 +33,7 @@ export default function TeamGroups({ groups }: { groups: Group[] }) {
                 className={`group relative flex shrink-0 items-center justify-between gap-4 whitespace-nowrap rounded-lg border px-5 py-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700 lg:rounded-none lg:border-0 lg:border-b lg:border-sand-300/70 lg:bg-transparent lg:px-0 lg:py-5 lg:text-2xl ${on ? 'border-forest-900 bg-forest-900 text-cream-50 lg:text-forest-900' : 'border-sand-300 bg-cream-50 text-ink-muted hover:text-forest-900 lg:text-ink-muted'}`}
               >
                 <span className="flex items-center gap-4">
-                  <span className={`hidden text-sm tabular-nums lg:inline ${on ? 'text-gold-700' : 'text-ink-muted/70'}`}>{String(n + 1).padStart(2, '0')}</span>
+                  <span className={`hidden text-sm tabular-nums lg:inline ${on ? 'text-gold-700' : 'text-ink-muted'}`}>{String(n + 1).padStart(2, '0')}</span>
                   {x.label}
                 </span>
                 <span className="hidden items-center gap-3 lg:flex">

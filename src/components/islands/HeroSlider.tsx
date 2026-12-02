@@ -55,14 +55,14 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
       {/* Text */}
       <div className="container-x relative flex flex-1 items-center pb-48 pt-32 lg:pb-36 lg:pt-40">
         <div className="max-w-2xl">
-          <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow-dark">
+          <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow-dark">
             Manhattan · Jersey City · Westport
           </motion.p>
 
           <h1 className="mt-5 text-[2.6rem] font-light leading-[1.05] tracking-tight text-cream-50 sm:text-6xl lg:text-[4.4rem]">
             <span className="sr-only">Physical therapy in Manhattan, Jersey City and Westport, built to help you stay active, move freely, get stronger and train harder</span>
             <span aria-hidden="true">
-              <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease }} className="block">Physical therapy built to help you</motion.span>
+              <motion.span initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease }} className="block">Physical therapy built to help you</motion.span>
               <span className="relative mt-1 block h-[1.18em] overflow-hidden text-gold-300">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -79,11 +79,11 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
             </span>
           </h1>
 
-          <motion.h2 initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease }} className="mt-6 max-w-xl text-lg font-normal leading-relaxed text-sand-200 sm:text-xl">
+          <motion.h2 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease }} className="mt-6 max-w-xl text-lg font-normal leading-relaxed text-sand-200 sm:text-xl">
             One-on-one care with a Doctor of Physical Therapy for orthopedic, sports and pelvic health.
           </motion.h2>
 
-          <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }} className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={bookingUrl} className="btn-gold btn-book whitespace-nowrap">Book Appointment</a>
             <a href={phoneHref} className="btn-outline-light gap-2 whitespace-nowrap"><Phone aria-hidden="true" className="size-4" />{phone}</a>
           </motion.div>
