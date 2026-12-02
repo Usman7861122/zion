@@ -20,8 +20,8 @@ const slashLinks = () => ({
         let h = readFileSync(p, 'utf8');
         const o = h;
         h = h.replace(/(href=")(\/[^"#?\/][^"#?]*)(["#?])/g, (m, a, u, e) => a + fix(u) + e);
-        h = h.replace(/(&quot;href&quot;:\[0,&quot;)(\/[^&#?]+)(&quot;|#|\?)/g, (m, a, u, e) => a + fix(u) + e);
-        h = h.replace(/(&quot;cityPage&quot;:\[0,&quot;)(\/[^&#?]+)(&quot;)/g, (m, a, u, e) => a + fix(u) + e);
+        // Island props: every plain path string gets the same slash, so the browser renders exactly what the server sent.
+        h = h.replace(/(\[0,&quot;)(\/[A-Za-z0-9_\-\/]*[A-Za-z0-9_\-])((?:[#?][^&]*)?&quot;\])/g, (m, a, u, e) => a + fix(u) + e);
         if (h !== o) writeFileSync(p, h);
       });
       walk(root);

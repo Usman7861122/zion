@@ -33,7 +33,7 @@ const offices = [['Upper East Side', '/locations/upper-east-side/'], ['Upper Wes
           <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sand-200"><span>By the Zion Physical Therapy team</span><span aria-hidden="true" class="text-gold-300">•</span><span>{read} min read</span></p>
           <div class="mt-8 flex flex-wrap gap-3"><a href="/contact/" class="btn-gold min-w-[12.5rem] justify-center">Book an appointment</a><a href={site.phoneHref} class="btn-outline-light min-w-[12.5rem] justify-center">Call {site.phone}</a></div>
         </div>
-        <div hidden={!page.feature} class="overflow-hidden rounded-2xl border border-cream-50/10 bg-forest-950 shadow-2xl [&_img]:block [&_img]:aspect-[4/3] [&_img]:h-auto [&_img]:w-full [&_img]:object-cover"><Fragment set:html={page.feature} /></div>
+        <div hidden={!page.feature} class="overflow-hidden rounded-2xl border border-cream-50/10 bg-forest-950 shadow-2xl [&_img]:block [&_img]:aspect-[4/3] [&_img]:h-auto [&_img]:w-full [&_img]:object-cover"><Fragment set:html={page.feature.replace(/loading="lazy"/, 'loading="eager" fetchpriority="high"')} /></div>
       </div>
     </section>
 

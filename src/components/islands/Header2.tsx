@@ -50,7 +50,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
     <header className={`group/header fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-forest-950/90 shadow-[0_1px_0_rgba(214,193,119,0.2)] backdrop-blur-md' : 'bg-gradient-to-b from-forest-950/80 to-transparent'}`}>
       <div className="container-x flex h-[76px] items-center justify-between gap-4 2xl:gap-6 lg:h-[92px]">
         <a href="/" aria-label="Zion Physical Therapy, home" className="shrink-0">
-          <img src="/logos/zion-logo.png" alt="Zion Physical Therapy" width="500" height="130" className="h-11 w-auto lg:h-[3.4rem]" />
+          <img src="/logos/zion-logo.webp" alt="Zion Physical Therapy" width="500" height="130" className="h-11 w-auto lg:h-[3.4rem]" />
         </a>
 
         {/* Desktop menu: each item with children opens a card panel */}
@@ -77,12 +77,12 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
                         <a href={item.href} className="btn-gold mt-6 !min-h-11 gap-2 !px-5">{intro[item.label]?.cta}<ArrowUpRight aria-hidden="true" className="size-4" /></a>
                       </div>
                       {/* Cards */}
-                      <ul className={`grid gap-4 ${item.children.filter((c) => photo[c.href]).length > 4 ? 'sm:grid-cols-3' : item.children.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-4'}`}>
-                        {item.children.filter((c) => photo[c.href]).map((c) => (
+                      <ul className={`grid gap-4 ${item.children.filter((c) => photo[c.href.replace(/\/$/, "")]).length > 4 ? 'sm:grid-cols-3' : item.children.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-4'}`}>
+                        {item.children.filter((c) => photo[c.href.replace(/\/$/, "")]).map((c) => (
                           <li key={c.label}>
                             <a href={c.href} className="group/card block h-full rounded-xl border border-sand-300/60 bg-cream-100 p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-lg focus-visible:border-gold-500">
                               <span className="block aspect-[16/10] overflow-hidden rounded-lg">
-                                <img src={photo[c.href]} alt="" loading="lazy" width="480" height="300" className="size-full object-cover transition-transform duration-700 group-hover/card:scale-105" />
+                                <img src={photo[c.href.replace(/\/$/, "")]} alt="" loading="lazy" width="480" height="300" className="size-full object-cover transition-transform duration-700 group-hover/card:scale-105" />
                               </span>
                               <span className="mt-3 flex items-start justify-between gap-2 px-1">
                                 <span className="block text-[0.95rem] font-semibold leading-snug">{c.label}</span>
@@ -92,7 +92,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
                             </a>
                           </li>
                         ))}
-                        {item.children.filter((c) => photo[c.href]).length === 5 && (
+                        {item.children.filter((c) => photo[c.href.replace(/\/$/, "")]).length === 5 && (
                           <li>
                             <div className="flex h-full flex-col justify-between rounded-xl border border-gold-500/50 bg-forest-800 p-5 text-cream-50">
                               <div>
@@ -137,7 +137,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
               className="fixed inset-y-0 right-0 z-[70] flex w-[88%] max-w-sm flex-col overflow-y-auto border-l border-gold-300/20 bg-forest-950 xl:hidden"
             >
               <div className="flex h-[76px] shrink-0 items-center justify-between px-5">
-                <a href="/" onClick={() => setOpen(false)} aria-label="Zion Physical Therapy, home"><img src="/logos/zion-logo.png" alt="Zion Physical Therapy" width="500" height="130" className="h-10 w-auto" /></a>
+                <a href="/" onClick={() => setOpen(false)} aria-label="Zion Physical Therapy, home"><img src="/logos/zion-logo.webp" alt="Zion Physical Therapy" width="500" height="130" className="h-10 w-auto" /></a>
                 <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-lg border border-cream-50/20 text-cream-50 hover:border-gold-300 hover:text-gold-300"><X aria-hidden="true" className="size-5" /></button>
               </div>
               <nav aria-label="Mobile" className="flex flex-1 flex-col px-5 pb-6 pt-2">
@@ -157,7 +157,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
                               {item.children.map((c) => (
                                 <li key={c.label}>
                                   <a href={c.href} onClick={() => setOpen(false)} className="flex items-center gap-4 rounded-xl border border-cream-50/10 bg-forest-900 p-2.5 transition-colors hover:border-gold-300/50">
-                                    {photo[c.href] && <img src={photo[c.href]} alt="" loading="lazy" width="96" height="72" className="size-16 shrink-0 rounded-lg object-cover" />}
+                                    {photo[c.href.replace(/\/$/, "")] && <img src={photo[c.href.replace(/\/$/, "")]} alt="" loading="lazy" width="96" height="72" className="size-16 shrink-0 rounded-lg object-cover" />}
                                     <span className="min-w-0"><span className="block font-semibold text-cream-50">{c.label}</span>{c.description && <span className="mt-0.5 block text-sm leading-snug text-sand-200">{c.description}</span>}</span>
                                   </a>
                                 </li>

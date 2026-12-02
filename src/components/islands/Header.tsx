@@ -44,7 +44,7 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
 
       <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
         <a href="/" aria-label="Zion Physical Therapy, home" className="shrink-0">
-          <img src="/logos/zion-logo.png" alt="Zion Physical Therapy" width="500" height="130" className="h-10 w-auto lg:h-12" />
+          <img src="/logos/zion-logo.webp" alt="Zion Physical Therapy" width="500" height="130" className="h-10 w-auto lg:h-12" />
         </a>
 
         {/* Desktop menu */}
@@ -101,7 +101,7 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
               className="fixed inset-y-0 right-0 z-[70] flex w-[88%] max-w-sm flex-col overflow-y-auto border-l border-gold-300/20 bg-forest-900 xl:hidden"
             >
               <div className="flex h-[72px] shrink-0 items-center justify-between px-5">
-                <a href="/" onClick={() => setOpen(false)} aria-label="Zion Physical Therapy, home"><img src="/logos/zion-logo.png" alt="Zion Physical Therapy" width="500" height="130" className="h-9 w-auto" /></a>
+                <a href="/" onClick={() => setOpen(false)} aria-label="Zion Physical Therapy, home"><img src="/logos/zion-logo.webp" alt="Zion Physical Therapy" width="500" height="130" className="h-9 w-auto" /></a>
                 <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-lg border border-cream-50/20 text-cream-50 hover:border-gold-300 hover:text-gold-300"><X aria-hidden="true" className="size-5" /></button>
               </div>
 

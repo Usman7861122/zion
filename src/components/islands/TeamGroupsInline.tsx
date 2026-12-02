@@ -46,7 +46,7 @@ export default function TeamGroupsInline({ groups }: { groups: Group[] }) {
           })}
         </div>
         <p className="mt-8 hidden max-w-xs text-ink-muted lg:block" aria-live="polite">{g.blurb}</p>
-        <a href="https://zionpt.com/staff/" className="link-arrow mt-8 hidden lg:inline-flex">See the full team</a>
+        <a href="/team/" className="link-arrow mt-8 hidden lg:inline-flex">See the full team</a>
         <div className="relative mt-12 hidden overflow-hidden rounded-xl bg-forest-900 p-8 text-cream-50 lg:block">
           <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute -right-10 -top-10 size-44 rotate-[8deg] text-gold-300 opacity-[0.1]"><path fill="currentColor" d="M50 4 L61.8 36.5 L96.4 37.8 L69.2 59.2 L78.6 92.5 L50 73.5 L21.4 92.5 L30.8 59.2 L3.6 37.8 L38.2 36.5 Z" /></svg>
           <p className="relative text-sm uppercase tracking-[0.18em] text-gold-300">One-on-one care</p>
@@ -91,7 +91,7 @@ export default function TeamGroupsInline({ groups }: { groups: Group[] }) {
             ))}
           </motion.ul>
         </AnimatePresence>
-        <a href="https://zionpt.com/staff/" className="link-arrow mt-12 inline-flex lg:hidden">See the full team</a>
+        <a href="/team/" className="link-arrow mt-12 inline-flex lg:hidden">See the full team</a>
       </div>
     </div>
   );

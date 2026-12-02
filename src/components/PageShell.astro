@@ -13,6 +13,7 @@ const fix = (h: string) => (h.startsWith('#') ? '/' + h : h);
 const nav = site.nav.map((i) => ({ ...i, href: fix(i.href), children: i.children?.map((c) => ({ ...c, href: fix(c.href) })) }));
 ---
 <BaseLayout title={title} description={description} noindex={noindex}>
+  <slot name="head" slot="head" />
   <Header client:load nav={nav} phone={site.phone} phoneHref={site.phoneHref} bookingUrl={site.bookingUrl} />
   <main id="content" class="pb-14 lg:pb-0">
     <section class="relative isolate mt-[72px] overflow-hidden bg-forest-900 pb-16 pt-24 text-cream-50 sm:pb-20 sm:pt-32 lg:mt-[120px]">
