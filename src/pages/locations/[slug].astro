@@ -10,7 +10,9 @@ import StickyMobileBar from '../../components/StickyMobileBar.astro';
 import { site, locations, mapsUrl } from '../../data/site';
 import { locationPages } from '../../data/locationPages';
 import { categories } from '../../data/staff';
-import { services } from '../../data/care';
+import { services as allServices } from '../../data/care';
+import { offeredAt } from '../../data/serviceContent';
+const services = allServices.filter((s) => offeredAt(s.slug, Astro.params.slug as string));
 
 export function getStaticPaths() { return locationPages.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
@@ -23,7 +25,7 @@ const embed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=15&ou
 const apple = `https://maps.apple.com/?q=${encodeURIComponent(addr)}`;
 const dayMap: Record<string, string> = { Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su' };
 const ld = {
-  '@context': 'https://schema.org', '@type': 'Physiotherapy', name: `Zion Physical Therapy, ${p.name}`, telephone: p.phone, faxNumber: p.fax, image: p.photos[0].src,
+  '@context': 'https://schema.org', '@type': ['MedicalClinic', 'Physiotherapy'], medicalSpecialty: 'Physiotherapy', url: new URL(`/locations/${p.slug}`, Astro.site).href, name: `Zion Physical Therapy, ${p.name}`, telephone: p.phone, faxNumber: p.fax, image: p.photos[0].src,
   address: { '@type': 'PostalAddress', streetAddress: loc.lines[0].split(',')[0], addressLocality: loc.lines[1].split(',')[0], addressRegion: loc.lines[1].split(', ')[1]?.split(' ')[0], postalCode: loc.lines[1].split(' ').pop() },
   openingHoursSpecification: p.hours.filter((d) => d.open).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: d.open, closes: d.close })),
 };

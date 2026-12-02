@@ -1,0 +1,48 @@
+---
+import PageShell from '../components/PageShell.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
+---
+<PageShell title="Patient Resources: Insurance, Your First Visit and Forms | Zion Physical Therapy" description="Insurance questions, what to expect at your first visit, what to bring, and our privacy and accessibility information. One-on-one care with a Doctor of Physical Therapy." crumb="Patient Resources" eyebrow="Patients" h1="Patient Resources" lede="Insurance, your first visit and forms, in one place." cta={false}>
+  <Prose updated="December 2, 2026">
+    <p>Everything you may need before and after your visit, in one place. If you cannot find an answer, please call us at <a href={site.phoneHref}>{site.phone}</a> or use our <a href="/contact">contact page</a>.</p>
+
+    <h2 id="insurance">Insurance and billing</h2>
+    <p>Insurance plans differ, so the best first step is to call us. We will tell you what your plan needs, for example whether you need a referral, and answer questions about costs before you book.</p>
+    <ul>
+      <li>Call <a href={site.phoneHref}>{site.phone}</a> and tell us your plan and the clinic you prefer.</li>
+      <li>Have your insurance card ready.</li>
+      <li>Ask us about referrals, visit limits and any costs you may pay.</li>
+    </ul>
+
+    <h2 id="first-visit">Your first visit</h2>
+    <p>Every visit is a one-on-one, 40 minute session with a Doctor of Physical Therapy. No medical assistants. No rehabilitation aides.</p>
+    <ul>
+      <li>You meet your therapist, who reviews your history and listens to your goals.</li>
+      <li>Your therapist assesses how you move and explains what they find.</li>
+      <li>Together you agree on a plan that fits your life. Treatment often begins the same day.</li>
+    </ul>
+
+    <h2 id="bring">What to bring</h2>
+    <ul>
+      <li>Your photo ID and insurance card.</li>
+      <li>A list of your medicines and any past injuries or surgeries.</li>
+      <li>Any referral, scan reports or doctor notes you have.</li>
+      <li>Comfortable clothes you can move in.</li>
+    </ul>
+
+    <h2 id="clinics">Our clinics and hours</h2>
+    <p>Monday to Thursday 7 AM to 8 PM, Friday 7 AM to 5 PM. Closed on weekends. See each <a href="/locations">clinic page</a> for the address, map and directions.</p>
+
+    <h2 id="privacy">Privacy and accessibility</h2>
+    <ul>
+      <li><a href="/notice-of-privacy-practices">Notice of Privacy Practices</a></li>
+      <li><a href="/privacy-policy">Website Privacy Policy</a></li>
+      <li><a href="/accessibility">Accessibility Statement</a></li>
+      <li><a href="/terms-conditions">Terms and Conditions</a></li>
+    </ul>
+
+    <h2 id="book">Ready to book?</h2>
+    <p>Go to our <a href="/contact">contact page</a> to send a message, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+  </Prose>
+</PageShell>

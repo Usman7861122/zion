@@ -50,8 +50,8 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
         {/* Desktop menu */}
         <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
-            <div key={item.label} className="group relative">
-              <a href={item.href} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3.5 text-[0.95rem] font-semibold tracking-wide text-cream-50 transition-colors hover:bg-forest-800 hover:text-gold-300 group-focus-within:text-gold-300">
+            <div key={item.label} className={`group relative ${item.href === '/' ? 'hidden 2xl:block' : ''}`}>
+              <a href={item.href} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2.5 text-[0.95rem] 2xl:px-3.5 font-semibold tracking-wide text-cream-50 transition-colors hover:bg-forest-800 hover:text-gold-300 group-focus-within:text-gold-300">
                 {item.label}
                 {item.children && <ChevronDown aria-hidden="true" className="size-3.5 text-gold-300 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180" />}
               </a>
@@ -77,7 +77,7 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-6 sm:inline-flex">Book Appointment</a>
+          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-5 sm:inline-flex 2xl:!px-6">Book Appointment</a>
           <ThemeSwitcher />
           <button type="button" className="inline-flex size-12 items-center justify-center rounded-lg text-cream-50 xl:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
             <span className="relative block h-3.5 w-7" aria-hidden="true">

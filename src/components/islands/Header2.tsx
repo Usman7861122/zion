@@ -48,7 +48,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
 
   return (
     <header className={`group/header fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-forest-950/90 shadow-[0_1px_0_rgba(214,193,119,0.2)] backdrop-blur-md' : 'bg-gradient-to-b from-forest-950/80 to-transparent'}`}>
-      <div className="container-x flex h-[76px] items-center justify-between gap-6 lg:h-[92px]">
+      <div className="container-x flex h-[76px] items-center justify-between gap-4 2xl:gap-6 lg:h-[92px]">
         <a href="/" aria-label="Zion Physical Therapy, home" className="shrink-0">
           <img src="/logos/zion-logo.png" alt="Zion Physical Therapy" width="500" height="130" className="h-11 w-auto lg:h-[3.4rem]" />
         </a>
@@ -56,8 +56,8 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
         {/* Desktop menu: each item with children opens a card panel */}
         <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
-            <div key={item.label} className="group">
-              <a href={item.href} className="relative inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-[0.95rem] font-semibold tracking-wide text-cream-50 transition-colors hover:text-gold-300 group-focus-within:text-gold-300">
+            <div key={item.label} className={`group ${item.href === '/' ? 'hidden 2xl:block' : ''}`}>
+              <a href={item.href} className="relative inline-flex min-h-11 items-center gap-1 rounded-lg px-2.5 text-[0.95rem] 2xl:px-3 font-semibold tracking-wide text-cream-50 transition-colors hover:text-gold-300 group-focus-within:text-gold-300">
                 {item.label}
                 {item.children && <ChevronDown aria-hidden="true" className="size-3.5 text-gold-300 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180" />}
                 <span aria-hidden="true" className="absolute inset-x-3 bottom-1.5 h-px origin-left scale-x-0 bg-gold-300 transition-transform duration-300 group-hover:scale-x-100 group-focus-within:scale-x-100" />
@@ -113,7 +113,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-6 sm:inline-flex">Book Appointment</a>
+          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-5 sm:inline-flex 2xl:!px-6">Book Appointment</a>
           <ThemeSwitcher />
           <button type="button" className="inline-flex size-12 items-center justify-center rounded-lg text-cream-50 xl:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu-2" onClick={() => setOpen(true)}>
             <span className="relative block h-3.5 w-7" aria-hidden="true">

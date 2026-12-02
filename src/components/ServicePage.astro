@@ -9,7 +9,7 @@ import Footer from './Footer.astro';
 import StickyMobileBar from './StickyMobileBar.astro';
 import { site, locations, mapsUrl } from '../data/site';
 import { services as allServices } from '../data/care';
-import { cities } from '../data/serviceContent';
+import { cities, citiesFor } from '../data/serviceContent';
 import type { ServiceContent, City } from '../data/serviceContent';
 
 const { s, city } = Astro.props as { s: ServiceContent; city?: City };
@@ -114,7 +114,7 @@ if (city && loc) ld.push({ '@context': 'https://schema.org', '@type': 'Physiothe
             <p class="mt-6 max-w-xl text-lg text-ink-muted">{s.local.text}</p>
             {!city && (
               <ul class="mt-8 flex flex-wrap gap-2">
-                {cities.map((c) => <li><a href={`${base}/${c.slug}`} class="inline-flex rounded-md border border-sand-300 bg-cream-50 px-3.5 py-1.5 text-sm text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50">{c.name}</a></li>)}
+                {citiesFor(s.slug).map((c) => <li><a href={`${base}/${c.slug}`} class="inline-flex rounded-md border border-sand-300 bg-cream-50 px-3.5 py-1.5 text-sm text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50">{c.name}</a></li>)}
               </ul>
             )}
             {city && (
@@ -126,8 +126,7 @@ if (city && loc) ld.push({ '@context': 'https://schema.org', '@type': 'Physiothe
           </Reveal>
         </div>
         <ul class="grid gap-4 sm:grid-cols-2">
-          {locations.map((l, i) => {
-            const c = cities[i];
+          {locations.map((l, i) => ({ l, c: cities[i] })).filter(({ c }) => citiesFor(s.slug).includes(c)).map(({ l, c }, i) => {
             const current = city && city.slug === c.slug;
             return (
             <li class="flex">

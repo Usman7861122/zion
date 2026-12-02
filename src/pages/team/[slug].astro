@@ -25,8 +25,9 @@ const c0 = clinics[0];
 const badge = p.creds.includes('OCS') ? { e: 'Board certified', t: 'Orthopedic Certified Specialist through the APTA' } : { e: c0 ? `${c0.tab} clinic` : 'Zion Physical Therapy', t: p.role };
 const hasCreds = p.creds.length > 0;
 const ld = {
-  '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role,
-  worksFor: { '@type': 'Physiotherapy', name: site.name }, image: p.photo,
+  '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, url: new URL(`/team/${p.slug}`, Astro.site).href,
+  hasCredential: p.creds.map((c: string) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: c })),
+  worksFor: { '@type': ['MedicalClinic', 'Physiotherapy'], name: site.name, url: Astro.site?.href }, image: p.photo,
   alumniOf: (p.education ?? []).filter((e: any) => /University/.test(e.school)).map((e: any) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
 };
 ---

@@ -102,3 +102,18 @@ export const cities: City[] = [
     nearby: 'Patients are welcome from across Westport, Fairfield, Norwalk, Southport, Weston and the greater Fairfield County area.',
     lede: 'Our Post Road East clinic brings one-on-one orthopedic care to Westport, with a Doctor of Physical Therapy at every visit.' },
 ];
+
+// Where a service is offered. Services not listed here are offered at all four clinics.
+// Dry needling is NOT offered in New York (state rules), so it is for the Jersey City and Westport clinics only.
+export const onlyIn: Record<string, string[]> = {
+  'dry-needling': ['jersey-city', 'westport'],
+};
+export const offeredAt = (serviceSlug: string, citySlug: string) => !onlyIn[serviceSlug] || onlyIn[serviceSlug].includes(citySlug);
+export const citiesFor = (serviceSlug: string) => cities.filter((c) => offeredAt(serviceSlug, c.slug));
+
+// Dry needling wording follows where it is offered.
+const dn = services.find((x) => x.slug === 'dry-needling');
+if (dn) {
+  dn.local = { ...dn.local, text: 'Dry needling is offered at our Jersey City, New Jersey and Westport, Connecticut clinics. Every visit is one-on-one with a Doctor of Physical Therapy.', areas: ['Jersey City', 'Hudson County', 'Westport', 'Fairfield County'] };
+  dn.faqs = dn.faqs.map((f) => (f.q === 'Which clinic can I visit?' ? { ...f, a: 'Dry needling is offered at our Jersey City, New Jersey and Westport, Connecticut clinics. It is not offered in New York. Call us and we will help you choose the best clinic for dry needling.' } : f));
+}

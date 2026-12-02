@@ -32,7 +32,7 @@ export const locationPages: LocationPage[] = [
       "Experience the difference of personalized physical therapy on Manhattan’s Upper East Side!",
     ],
     highlights: [
-      { title: 'Private rooms', text: 'A calm, private space for every session.' },
+      { title: 'Private rooms and gym space', text: 'Private treatment rooms, plus a bright gym for exercise.' },
       { title: '100% one-on-one', text: 'Your therapist stays with you the whole visit.' },
       { title: 'Easy to reach', text: 'Close to public transportation, shops and restaurants.' },
     ],
@@ -67,9 +67,9 @@ export const locationPages: LocationPage[] = [
   },
   {
     slug: 'jersey-city', locIndex: 2, name: 'Jersey City', teamId: 'jersey-city', timezone: 'America/New_York', hss: false,
-    headline: 'Physical therapy in Jersey City',
+    headline: 'Physical Therapy in Jersey City, NJ',
     metaTitle: 'Physical Therapy in Jersey City, NJ | Zion Physical Therapy',
-    metaDescription: 'One-on-one physical therapy at 525 Washington Blvd (inside Fitness Factory), Jersey City. Orthopedic and pelvic health care with a Doctor of Physical Therapy. See hours, the map, our team and services.',
+    metaDescription: 'One-on-one physical therapy at 525 Washington Blvd, 2nd Floor (inside Fitness Factory), Jersey City. Orthopedic and pelvic health care with a Doctor of Physical Therapy. See hours, the map, our team and services.',
     phone: '(212) 353-8693', fax: '347-507-5510', cityPage: '/services/orthopedic-physical-therapy/jersey-city',
     intro: [
       "Zion Physical Therapy is conveniently located in the heart of Jersey City, New Jersey, inside Fitness Factory gym and directly across from the Newport PATH station, offering easy access for patients throughout Jersey City, Hudson County, and Manhattan. Our modern, welcoming clinic features a dedicated private treatment room and access to a spacious, fully equipped gym for rehabilitation, strength training, golf simulation, and functional movement. We provide 100% one-on-one physical therapy sessions tailored to your individual needs and goals, combining personalized care with the benefits of a full fitness facility.",

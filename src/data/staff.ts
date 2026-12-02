@@ -31,7 +31,7 @@ export const categories: Category[] = [
         excerpt: 'Elizabeth is a graduate of Columbia University where she received her Doctorate of Physical Therapy. Elizabeth grew up dancing and was first introduced to physical therapy as a patient…' },
       { name: 'Dr. Madison Caloss', creds: ['PT', 'DPT', 'CSCS'], role: 'UES Physical Therapist', photo: '/images/team/madison.webp', href: 'https://zionpt.com/meet-madison/',
         excerpt: 'Madison Caloss graduated from New York University with her Doctorate of Physical Therapy. She grew up in Texas where an active childhood spent playing multiple sports sparked her passion for movement, fitness, and performance…' },
-      { name: 'Mitchell Levine', creds: ['DPT'], role: 'UES Physical Therapist', photo: '/images/team/mitchell.webp', href: 'https://zionpt.com/mitchell-levine-dpt/',
+      { name: 'Dr. Mitchell Levine', creds: ['DPT'], role: 'UES Physical Therapist', photo: '/images/team/mitchell.webp', href: 'https://zionpt.com/mitchell-levine-dpt/',
         excerpt: 'Born and raised in Ponte Vedra Florida. I went to Florida State University for my undergraduate bachelors of science with a major in athletic training. I got to experience on-field care with many sports over my 4 years at FSU…' },
     ],
   },
@@ -41,9 +41,9 @@ export const categories: Category[] = [
     people: [
       { name: 'Dr. Emma Raccaro', creds: ['PT', 'DPT'], role: 'UWS Physical Therapist', photo: '/images/team/emma.webp', href: 'https://zionpt.com/meet-emma/',
         excerpt: 'Emma Raccaro earned her Bachelor’s degree in Health Science Pre-Physical Therapy and Doctoral degree in Physical Therapy from Springfield College in Massachusetts. She also completed a minor in Psychology…' },
-      { name: 'Taden Gery', creds: ['DPT'], role: 'UWS Physical Therapist', photo: '/images/team/taden.webp', href: 'https://zionpt.com/meet-taden/',
+      { name: 'Dr. Taden Gery', creds: ['DPT'], role: 'UWS Physical Therapist', photo: '/images/team/taden.webp', href: 'https://zionpt.com/meet-taden/',
         excerpt: 'Taden is a Columbia University graduate, where he earned his Doctorate of Physical Therapy. His previous education includes a bachelor’s degree in Exercise Science and a minor in Strength & Conditioning from the University of Delaware.' },
-      { name: 'Erika Moran', creds: ['DPT'], role: 'UWS Physical Therapist', photo: '/images/team/erika.webp', href: 'https://zionpt.com/meet-erika/',
+      { name: 'Dr. Erika Moran', creds: ['DPT'], role: 'UWS Physical Therapist', photo: '/images/team/erika.webp', href: 'https://zionpt.com/meet-erika/',
         excerpt: 'Erika earned her Doctorate in Physical Therapy and Bachelor of Science in Rehabilitation Science with a minor in Psychology from Northeastern University. Throughout her career, she has worked at various clinics in the Greater Boston area before recently relocating to New York City.' },
       { name: 'Dr. Lauren Vincze', creds: ['DPT', 'CSCS'], role: 'UWS Physical Therapist', href: '', photo: '/images/team/lauren.webp',
         excerpt: 'Lauren Vincze is a Doctor of Physical Therapy with a passion for helping women feel empowered, confident, and connected to their bodies. She graduated from New York University with her Doctorate in Physical Therapy in 2026…' },
@@ -55,12 +55,12 @@ export const categories: Category[] = [
     people: [
       { name: 'Dr. Saul Zion', creds: ['DPT', 'OCS', 'Cert. SMT', 'CMP', 'CSCS', 'Advanced Hip Clinician', 'BFR Certified with Suji'], role: 'Founder and CEO · Westport, CT Physical Therapist', photo: '/images/team/saul.webp', href: 'https://zionpt.com/meet-saul/',
         excerpt: 'Saul is a graduate of the University at Buffalo where he received his Doctor of Physical Therapy degree in 2005.' },
-      { name: 'Jacob Krasznai', creds: [], role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', href: 'https://zionpt.com/jacob-krasznai/',
+      { name: 'Dr. Jacob Krasznai', creds: ['DPT'], role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', href: 'https://zionpt.com/jacob-krasznai/',
         excerpt: 'Jacob Krasznai earned his Bachelor’s degree in Exercise Science and his Doctoral degree in Physical Therapy from Sacred Heart University.' },
     ],
   },
   {
-    id: 'jersey-city', tab: 'Jersey City', title: 'Jersey City', kicker: 'Jersey City, New Jersey', address: '525 Washington Blvd, inside Fitness Factory, Jersey City, NJ 07310',
+    id: 'jersey-city', tab: 'Jersey City', title: 'Jersey City', kicker: 'Jersey City, New Jersey', address: '525 Washington Blvd, 2nd Floor, inside Fitness Factory, Jersey City, NJ 07310',
     intro: 'Right on Washington Boulevard, our Jersey City clinic offers the same one-on-one care across the river, guided by Dr. Staci Levine.', photo: '/images/real/loc-jersey.webp', alt: 'Inside the Jersey City clinic', points: ['Pelvic health', 'Orthopedic care', 'Personal plans'],
     people: [
       staci,
@@ -112,7 +112,7 @@ const extra: Record<string, Extra> = {
       { label: 'Continuing education', school: 'Specialty courses', detail: 'Rock Steady Boxing for Parkinson’s, Complete Body Integration, pelvic health with Herman & Wallace' },
     ],
     focus: ['Athletes and high-level performance', 'Recovery after injury', 'Pelvic health', 'Neurological conditions'] },
-  'Mitchell Levine': { slug: 'mitchell-levine', clinics: ['ues'],
+  'Dr. Mitchell Levine': { slug: 'mitchell-levine', clinics: ['ues'],
     lead: 'A friendly, high-energy therapist focused on sports injuries, golf and getting you back to your activity.',
     bio: [
       'Mitchell grew up in Ponte Vedra, Florida. He studied athletic training at Florida State University, gaining on-field experience with many sports, then earned his DPT at the University of North Florida, graduating with the highest GPA in his class.',
@@ -139,7 +139,7 @@ const extra: Record<string, Extra> = {
       { label: 'Community instructor', school: 'Balance and fall prevention', detail: 'Certified instructor' },
     ],
     focus: ['Pelvic pain', 'Postpartum rehabilitation', 'Bowel and bladder concerns', 'Orthopedic conditions'] },
-  'Taden Gery': { slug: 'taden-gery', clinics: ['uws'],
+  'Dr. Taden Gery': { slug: 'taden-gery', clinics: ['uws'],
     lead: 'A Columbia-trained therapist with clear goals, strong exercise knowledge and athletic roots.',
     bio: [
       'Taden earned his Doctor of Physical Therapy at Columbia University, after a bachelor’s degree in Exercise Science with a minor in Strength & Conditioning at the University of Delaware. He graduated summa cum laude.',
@@ -152,7 +152,7 @@ const extra: Record<string, Extra> = {
       { label: 'Experience', school: 'Teaching and coaching', detail: 'Assistant Division I strength coach, DPT tutor, anatomy teacher' },
     ],
     focus: ['Orthopedic care for all ages', 'Rehab after surgery', 'Return to sport', 'Strength training'] },
-  'Erika Moran': { slug: 'erika-moran', clinics: ['uws'],
+  'Dr. Erika Moran': { slug: 'erika-moran', clinics: ['uws'],
     lead: 'A welcoming, judgment-free therapist for runners, athletes and people of every fitness level.',
     bio: [
       'Erika earned her Doctor of Physical Therapy and a Bachelor of Science in Rehabilitation Science, with a minor in psychology, at Northeastern University. She worked in clinics around Boston before moving to New York City.',
@@ -215,7 +215,7 @@ const extra: Record<string, Extra> = {
       { label: 'Golf', school: 'Titleist Performance Institute', detail: 'TPI Certified Level 1 and Medical Level 2' },
     ],
     focus: ['Runners and triathletes', 'Hip pain and labral tears', 'Golfers', 'Shoulder, knee and ankle injuries'] },
-  'Jacob Krasznai': { slug: 'jacob-krasznai', clinics: ['westport'],
+  'Dr. Jacob Krasznai': { slug: 'jacob-krasznai', clinics: ['westport'],
     lead: 'A therapist who combines hands-on care, dry needling and exercise with a focus on education.',
     bio: [
       'Jacob earned his bachelor’s degree in Exercise Science and his Doctor of Physical Therapy at Sacred Heart University. He gained experience in leadership and in many clinical settings, including complex cases.',

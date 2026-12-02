@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zionpt.com/sitemap-index.xml

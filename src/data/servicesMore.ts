@@ -22,9 +22,9 @@ const mk = (o: Omit<ServiceContent, 'local' | 'recovery' | 'safety'> & { treatTi
 
 export const moreServices: ServiceContent[] = [
   mk({
-    slug: 'dry-needling', title: 'Dry Needling', city: 'Manhattan, Jersey City and Westport',
-    metaTitle: 'Dry Needling in Manhattan, Jersey City & Westport | Zion Physical Therapy',
-    metaDescription: 'Trigger point dry needling with a Doctor of Physical Therapy for muscle pain, tendinitis, headaches and more. Upper East Side, Upper West Side, Jersey City and Westport.',
+    slug: 'dry-needling', title: 'Dry Needling', city: 'Jersey City and Westport',
+    metaTitle: 'Dry Needling in Jersey City, NJ & Westport, CT | Zion Physical Therapy',
+    metaDescription: 'Trigger point dry needling with a Doctor of Physical Therapy for muscle pain, tendinitis, headaches and more. Offered at our Jersey City, NJ and Westport, CT clinics.',
     lede: 'A precise, hands-on tool that releases tight muscle knots, eases pain and helps you move freely again.',
     photos: [
       { src: '/images/svc/dry-needling-1.webp', alt: 'Physical therapist performing dry needling on a patient’s shoulder' },
@@ -44,7 +44,7 @@ export const moreServices: ServiceContent[] = [
       { title: 'Faster progress', text: 'Calmer muscles make exercise and hands-on work more effective.' },
       { title: 'Fewer flare-ups', text: 'You learn what to do between visits to keep results.' } ] },
     treatTitle: 'Needling with movement', treatText: 'Dry needling is combined with hands-on work and guided exercise to calm tight muscles and retrain movement.',
-    safety: 'Needles are single-use and sterile. Your therapist explains the technique first, starts gently and adjusts to your comfort. You may feel a brief twitch or ache, which is normal.',
+    safety: 'Dry needling is offered at our Jersey City, New Jersey and Westport, Connecticut clinics only. It is not offered in New York. Needles are single-use and sterile. Your therapist explains the technique first, starts gently and adjusts to your comfort. You may feel a brief twitch or ache, which is normal.',
     localTitle: 'Dry needling near you',
     faqs: [
       { q: 'Does dry needling hurt?', a: 'Most people feel little or nothing when the needle goes in. Some feel a quick muscle twitch or a dull ache. Tell your therapist how it feels and they will adjust.' },
