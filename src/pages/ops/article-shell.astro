@@ -1,14 +1,85 @@
 ---
 // Template for the older articles. A server script fills in the __PLACEHOLDERS__. Not for visitors: noindex, not in the sitemap.
-import PageShell from '../../components/PageShell.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/islands/Header.tsx';
+import CornerMark from '../../components/CornerMark.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import Footer from '../../components/Footer.astro';
+import StickyMobileBar from '../../components/StickyMobileBar.astro';
+import { site, locations } from '../../data/site';
+const fix = (h: string) => (h.startsWith('#') ? '/' + h : h);
+const nav = site.nav.map((i) => ({ ...i, href: fix(i.href), children: i.children?.map((c) => ({ ...c, href: fix(c.href) })) }));
+const offices = [['Upper East Side', '/locations/upper-east-side/'], ['Upper West Side', '/locations/upper-west-side/'], ['Jersey City', '/locations/jersey-city/'], ['Westport', '/locations/westport/']];
 ---
-<PageShell title="__TITLE__" description="__DESC__" crumb="Article" eyebrow="From our blog" h1="__H1__" noindex={true}>
-  <section class="bg-cream-50 py-16 sm:py-24">
-    <div class="container-x">
-      <article class="article-body mx-auto max-w-3xl text-lg leading-relaxed text-ink-muted [&_a]:text-forest-900 [&_a]:underline [&_a]:decoration-gold-500 [&_a]:underline-offset-4 [&_a:hover]:text-gold-700 [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-3xl [&_h2]:text-forest-900 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:text-forest-900 [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl [&_li]:mt-2 [&_ol]:ml-6 [&_ol]:list-decimal [&_p]:mt-4 [&_strong]:text-forest-900 [&_ul]:ml-6 [&_ul]:list-disc">
-        <!--ZION-BODY-->__BODY__<!--/ZION-BODY-->
-      </article>
-      <div class="mx-auto mt-14 flex max-w-3xl flex-wrap gap-3"><a href="/contact/" class="btn-primary min-w-[12.5rem] justify-center">Book an appointment</a><a href="/blog/" class="btn-outline min-w-[12.5rem] justify-center">More articles</a></div>
-    </div>
-  </section>
-</PageShell>
+<BaseLayout title="__TITLE__" description="__DESC__" noindex={true}>
+  <Header client:load nav={nav} phone={site.phone} phoneHref={site.phoneHref} bookingUrl={site.bookingUrl} />
+  <main id="content" class="pb-14 lg:pb-0">
+    <!-- Title band -->
+    <section class="relative isolate mt-[72px] overflow-hidden bg-forest-900 pb-14 pt-20 text-cream-50 sm:pb-20 sm:pt-28 lg:mt-[120px]">
+      <CornerMark />
+      <div class="container-x relative">
+        <nav aria-label="Breadcrumb" class="text-sm text-sand-200"><a href="/" class="hover:text-gold-300">Home</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <a href="/blog/" class="hover:text-gold-300">Blog</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <span>__TOPIC__</span></nav>
+        <p class="eyebrow-dark mt-8">__TOPIC__</p>
+        <h1 class="mt-5 max-w-4xl text-4xl leading-[1.08] sm:text-6xl">__H1__</h1>
+        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sand-200"><span>By the Zion Physical Therapy team</span><span aria-hidden="true" class="text-gold-300">•</span><span>__READ__ min read</span></p>
+      </div>
+    </section>
+
+    <!-- Article -->
+    <section class="bg-cream-50 pb-20 sm:pb-28">
+      <div class="container-x">
+        <div class="article-hero mx-auto -mt-8 max-w-5xl overflow-hidden rounded-2xl bg-sand-200 shadow-xl sm:-mt-12 [&_img]:block [&_img]:h-auto [&_img]:max-h-[34rem] [&_img]:w-full [&_img]:object-cover">__FEATURED__</div>
+
+        <div class="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-20">
+          <article class="article-body min-w-0 max-w-3xl text-[1.1rem] leading-[1.8] text-ink-muted [&_a]:text-forest-900 [&_a]:underline [&_a]:decoration-gold-500 [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-gold-700 [&_blockquote]:my-8 [&_blockquote]:border-l-4 [&_blockquote]:border-gold-500 [&_blockquote]:bg-cream-100 [&_blockquote]:px-6 [&_blockquote]:py-4 [&_blockquote]:italic [&_h2]:mb-4 [&_h2]:mt-14 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:text-forest-900 sm:[&_h2]:text-4xl [&_h3]:mb-3 [&_h3]:mt-10 [&_h3]:text-2xl [&_h3]:leading-snug [&_h3]:text-forest-900 [&_h4]:mt-8 [&_h4]:text-xl [&_h4]:text-forest-900 [&_hr]:my-12 [&_hr]:border-sand-300 [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl [&_li]:mt-2 [&_li]:pl-1 [&_li::marker]:text-gold-600 [&_ol]:ml-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_p]:mt-5 [&_strong]:font-semibold [&_strong]:text-forest-900 [&_table]:my-8 [&_table]:w-full [&_td]:border [&_td]:border-sand-300 [&_td]:p-3 [&_th]:border [&_th]:border-sand-300 [&_th]:bg-cream-100 [&_th]:p-3 [&_ul]:ml-6 [&_ul]:mt-4 [&_ul]:list-disc [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:w-full [&_iframe]:rounded-2xl">
+            <!--ZION-BODY-->__BODY__<!--/ZION-BODY-->
+          </article>
+
+          <aside class="lg:sticky lg:top-44 lg:self-start">
+            <div class="rounded-2xl bg-forest-900 p-7 text-cream-50">
+              <p class="eyebrow-dark">Book a visit</p>
+              <p class="mt-3 text-2xl leading-snug">One-on-one care with a Doctor of Physical Therapy.</p>
+              <a href="/contact/" class="btn-gold mt-6 w-full justify-center">Book an appointment</a>
+              <a href={site.phoneHref} class="btn-outline-light mt-3 w-full justify-center">Call {site.phone}</a>
+            </div>
+            <div class="mt-6 rounded-2xl border border-sand-300/70 bg-cream-100 p-7">
+              <p class="eyebrow">Our offices</p>
+              <ul class="mt-4 space-y-3">
+                {offices.map(([n, h]) => <li><a href={h} class="flex items-center justify-between text-forest-900 hover:text-gold-700">{n}<span aria-hidden="true">→</span></a></li>)}
+              </ul>
+            </div>
+            <a href="/blog/" class="mt-6 inline-flex items-center gap-2 text-forest-900 hover:text-gold-700">← All articles</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keep reading -->
+    <section class="bg-cream-100 py-16 sm:py-24">
+      <div class="container-x">
+        <p class="eyebrow">Keep reading</p>
+        <h2 class="mt-4 text-3xl sm:text-4xl">Related care and articles</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <a href="__R1_HREF__" class="group flex flex-col rounded-2xl border border-gold-500/40 bg-forest-900 p-7 text-cream-50 transition hover:-translate-y-1">
+            <span class="eyebrow-dark">Our care</span>
+            <span class="mt-4 text-2xl leading-snug">__R1_TITLE__</span>
+            <span class="mt-auto pt-6 text-gold-300">Learn more <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="__R2_HREF__" class="group flex flex-col rounded-2xl border border-sand-300/70 bg-cream-50 p-7 transition hover:-translate-y-1 hover:border-gold-500">
+            <span class="eyebrow">Article</span>
+            <span class="mt-4 text-2xl leading-snug text-forest-900">__R2_TITLE__</span>
+            <span class="mt-auto pt-6 text-gold-700">Read article <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="__R3_HREF__" class="group flex flex-col rounded-2xl border border-sand-300/70 bg-cream-50 p-7 transition hover:-translate-y-1 hover:border-gold-500">
+            <span class="eyebrow">Article</span>
+            <span class="mt-4 text-2xl leading-snug text-forest-900">__R3_TITLE__</span>
+            <span class="mt-auto pt-6 text-gold-700">Read article <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <ClosingCta />
+  </main>
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>

@@ -15,6 +15,7 @@ rel = type(sys)("rel"); exec(compile(src, "rel", "exec"), rel.__dict__)
 ROOT = rel.ROOT
 TEMPLATE = os.path.join(os.path.dirname(HERE), "ops", "article-shell", "index.html")
 BACKUP = os.path.expanduser("~/backup-legacy-pre-restyle")
+TOPIC = {k: v for k, v in zip("wmaoevkg", ["Women’s health", "Men’s pelvic health", "Bladder and bowel", "Orthopedic and running", "Ehlers-Danlos and hypermobility", "Dizziness and vestibular", "Children and development", "General care"])}
 
 def widget(h, name):
     m = re.search(r'<div class="elementor-element [^"]*elementor-widget-%s[^"]*"[^>]*>' % name, h)
@@ -24,6 +25,29 @@ def widget(h, name):
         depth += -1 if t.group(1) else 1
         if depth == 0: return h[i:i + t.start()]
     return None
+
+def imgkey(tag):
+    m = re.search(r'\bsrc="([^"]+)"', tag)
+    if not m: return None
+    u = m.group(1).split("?")[0]
+    return re.sub(r"-\d+x\d+(?=\.[a-z]+$)", "", u.rsplit("/", 1)[-1].lower())
+
+def dedupe(body, feat):
+    """Remove images that show the same picture twice (also the featured image repeated in the text)."""
+    seen = set()
+    fm = re.search(r"<img\b[^>]*>", feat or "")
+    if fm and imgkey(fm.group(0)): seen.add(imgkey(fm.group(0)))
+    removed = [0]
+    def one(m):
+        k = imgkey(m.group(0))
+        if k and k in seen: removed[0] += 1; return ""
+        if k: seen.add(k)
+        return m.group(0)
+    body = re.sub(r"<img\b[^>]*>", one, body)
+    for _ in range(3):
+        body = re.sub(r"<a\b[^>]*>\s*</a>", "", body)
+        body = re.sub(r"<(figure|p|div)\b[^>]*>\s*(<br\s*/?>\s*)*</\1>", "", body)
+    return body, removed[0]
 
 def build(slug, i, old):
     body = widget(old, "theme-post-content")
@@ -36,6 +60,7 @@ def build(slug, i, old):
     feat = widget(old, "theme-post-featured-image") or ""
     if feat and feat.strip().count("<img") != 1: feat = ""
     ld = "".join(re.findall(r'<script type="application/ld\+json"[^>]*>.*?</script>', old, re.S))
+    body, dups = dedupe(body, feat)
     t = open(TEMPLATE, encoding="utf-8").read()
     canon = "https://zionpt.com/%s/" % slug
     t = t.replace('<meta name="robots" content="noindex">', "")
@@ -43,10 +68,21 @@ def build(slug, i, old):
     t = t.replace("__TITLE__", title.group(1)).replace("__H1__", re.sub(r"<[^>]+>", "", h1.group(1)).strip() or title.group(1))
     if desc and desc.group(1).strip(): t = t.replace("__DESC__", desc.group(1))
     else: t = re.sub(r'<meta (name="description"|property="og:description"|name="twitter:description") content="__DESC__" ?/?>', "", t)
-    block = rel.block(i)
-    t = t.replace("__BODY__", feat + body + block)
+    slug_, title_, g = rel.ARTICLES[i]
+    sv = rel.service_for(slug_, title_, g)
+    picks = rel.related(i)
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    import html as _h
+    rep = {"__TOPIC__": TOPIC[g], "__READ__": str(max(1, round(words / 220))), "__R1_HREF__": sv[0], "__R1_TITLE__": sv[1]}
+    for n, (ps, pt, _) in enumerate(picks[:2], 2): rep["__R%d_HREF__" % n] = "/%s/" % ps; rep["__R%d_TITLE__" % n] = _h.escape(pt)
+    for n in (2, 3):
+        if "__R%d_HREF__" % n not in rep: rep["__R%d_HREF__" % n] = "/blog/"; rep["__R%d_TITLE__" % n] = "Browse all articles"
+    for k, v in rep.items(): t = t.replace(k, v)
+    t = t.replace("__FEATURED__", feat)
+    if not feat: t = t.replace('<div class="article-hero', '<div hidden class="article-hero', 1)
+    t = t.replace("__BODY__", body)
     t = t.replace("</head>", ld + "</head>", 1)
-    return t, "ok (body %d chars, featured image %s, schema blocks %d)" % (len(body), "yes" if feat else "no", len(re.findall("ld\\+json", ld)))
+    return t, "ok (body %d chars, featured image %s, repeated images removed %d, schema blocks %d)" % (len(body), "yes" if feat else "no", dups, len(re.findall("ld\\+json", ld)))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); ap.add_argument("--restore", action="store_true"); ap.add_argument("--only", action="append")
