@@ -60,7 +60,7 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
           </motion.p>
 
           <h1 className="mt-5 text-[2.6rem] font-light leading-[1.05] tracking-tight text-cream-50 sm:text-6xl lg:text-[4.4rem]">
-            <span className="sr-only">Physical therapy in Manhattan, Jersey City and Westport, built to help you stay active, stay active, move freely, get stronger and train harder</span>
+            <span className="sr-only">Physical therapy in Manhattan, Jersey City and Westport, built to help you stay active, move freely, get stronger and train harder</span>
             <span aria-hidden="true">
               <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease }} className="block">Physical therapy built to help you</motion.span>
               <span className="relative mt-1 block h-[1.18em] overflow-hidden text-gold-300">
