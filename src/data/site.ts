@@ -11,7 +11,8 @@ export const site = {
   // Every "Book" / "Contact" button goes to the contact page.
   bookingUrl: '/contact',
   // TODO: connect a real form endpoint (Formspree, Resend, etc.).
-  contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '',
+  // Lambda Function URL (public by design). Handles the form and emails saul@zionpt.com through SES.
+  contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://smdhyszrcqamfthndgcuhftxvi0dlnli.lambda-url.us-east-1.on.aws/',
   years: 17,
   social: [
     { label: 'YouTube', href: 'https://www.youtube.com/channel/UCzWRAtoBKVmct4kqvgIxr2w' },
