@@ -19,9 +19,11 @@ const fix = (h: string) => (h.startsWith('#') ? '/' + h : h);
 const nav = site.nav.map((i) => ({ ...i, href: fix(i.href), children: i.children?.map((c) => ({ ...c, href: fix(c.href) })) }));
 const others = (() => { const l = allServices.filter((x) => x.slug !== s.slug); const i = Math.max(0, allServices.findIndex((x) => x.slug === s.slug)); return [0, 1, 2].map((k) => l[(i + k) % l.length]); })();
 const h1 = city ? `${s.title} in ${city.name}` : s.title;
-const pageTitle = city ? `${s.title} in ${city.name}${city.region.includes('NY') ? ', NYC' : ', ' + city.region.split(', ')[1]} | Zion Physical Therapy` : s.metaTitle;
+const shortNames: Record<string, string> = { 'abdomino-phrenic-dyssynergia': 'Abdomino-Phrenic Dyssynergia', 'advanced-running-analysis': 'Running Analysis', 'dry-needling': 'Dry Needling', 'ehlers-danlos-syndrome': 'Ehlers-Danlos Syndrome PT', 'mens-health': 'Men’s Pelvic Health PT', 'orthopedic-physical-therapy': 'Orthopedic Physical Therapy', 'pelvic-floor-physical-therapy-for-men-and-women': 'Pelvic Floor PT', 'remote-consultation-program': 'Remote Consultation', 'vestibular-rehabilitation': 'Vestibular Rehabilitation', 'womens-health': 'Women’s Health PT' };
+const shortName = shortNames[s.slug] ?? s.title;
+const pageTitle = city ? `${shortName} in ${city.name} | Zion PT` : s.metaTitle;
 const cityLede = city ? (s.slug === 'orthopedic-physical-therapy' ? city.lede : `${s.title} at our ${city.name} clinic: one-on-one care with a Doctor of Physical Therapy, close to home.`) : '';
-const pageDesc = city ? `${cityLede} ${s.lede} ${loc!.lines.join(', ')}.` : s.metaDescription;
+const pageDesc = city ? `${shortName} with a Doctor of Physical Therapy at our ${city.name} office, ${loc!.lines[0].split(', inside')[0]}. Call ${site.phone}.` : s.metaDescription;
 const lede = city ? cityLede : s.lede;
 const ld: any[] = [
   { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: pageTitle, description: pageDesc, about: { '@type': 'MedicalTherapy', name: s.title } },
