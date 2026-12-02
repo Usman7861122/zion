@@ -16,7 +16,6 @@ export const site = {
   social: [
     { label: 'YouTube', href: 'https://www.youtube.com/channel/UCzWRAtoBKVmct4kqvgIxr2w' },
     { label: 'Instagram', href: 'https://www.instagram.com/zionphysicaltherapy/' },
-    { label: 'X (Twitter)', href: 'https://twitter.com/ZionPhysTherapy' },
     { label: 'Yelp', href: 'https://www.yelp.com/biz/zion-physical-therapy-new-york-2' },
   ],
   nav: [

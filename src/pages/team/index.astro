@@ -96,7 +96,7 @@ const initials = (n: string) => n.split(' ').filter((w) => !/^Dr\.?$/.test(w)).m
                       <ul class={`mt-3 flex flex-wrap content-start gap-1.5 ${solo ? '' : 'min-h-[3.25rem]'}`} aria-label="Credentials">
                         {p.creds.map((cr) => <li class="rounded-md border border-sand-300 px-2.5 py-0.5 text-xs text-forest-800 transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-gold-300/30">{cr}</li>)}
                       </ul>
-                      <p class={`mt-2 text-sm font-medium uppercase tracking-[0.12em] text-gold-700 ${solo ? '' : 'min-h-[2.75rem]'}`}>{p.role}</p>
+                      <p class={`mt-2 text-sm font-medium uppercase tracking-[0.12em] text-gold-700 ${solo ? '' : 'min-h-[2.75rem]'}`}>{p.role}{p.places && <span class="mt-1 block text-ink-muted">{p.places}</span>}</p>
                     </div>
                   </article>
                 </Reveal>

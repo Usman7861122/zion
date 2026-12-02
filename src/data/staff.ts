@@ -1,12 +1,12 @@
 // Content follows https://zionpt.com/staff/ (names, credentials, roles and bio excerpts are word for word).
 // TODO: point `href` at the new individual profile pages when they are built (now the live site's pages).
-export type Person = { name: string; creds: string[]; role: string; excerpt: string; photo?: string; href: string;
+export type Person = { name: string; creds: string[]; role: string; places?: string; excerpt: string; photo?: string; href: string;
   /** Only people with a full profile have these. The page /team/<slug> is built for them. */
   slug?: string; lead?: string; education?: { label: string; school: string; detail: string }[]; focus?: string[]; clinics?: string[]; bio?: string[]; };
 export type Category = { id: string; tab: string; title: string; kicker: string; address?: string; people: Person[]; intro: string; photo: string; alt: string; points: string[] };
 
 const staci: Person = {
-  name: 'Dr. Staci Levine', creds: ['DPT', 'OCS', 'PRPC', 'Advanced Hip Clinician'], role: 'COO & Pelvic Health Program Director',
+  name: 'Dr. Staci Levine', creds: ['DPT', 'OCS', 'PRPC', 'Advanced Hip Clinician'], role: 'COO & Pelvic Health Program Director', places: 'UES & JC PT',
   excerpt: 'Staci is a graduate of the University of Maryland, where she received her Bachelor of Science degree in Kinesiology. In 2008, Staci earned her Doctor of Physical Therapy…',
   photo: '/images/team/staci.webp', href: '/team/staci-levine',
   slug: 'staci-levine',
