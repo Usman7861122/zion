@@ -9,6 +9,8 @@ import Footer from '../../components/Footer.astro';
 import StickyMobileBar from '../../components/StickyMobileBar.astro';
 import { site } from '../../data/site';
 import { posts } from '../../data/posts';
+import { legacyArticles, legacyGroups } from '../../data/legacyArticles';
+const topics = Object.entries(legacyGroups).map(([id, label]) => ({ id, label, items: legacyArticles.filter((a) => a.group === id).sort((a, b) => a.title.localeCompare(b.title)) })).filter((t) => t.items.length);
 
 const fix = (h: string) => (h.startsWith('#') ? '/' + h : h);
 const nav = site.nav.map((i) => ({ ...i, href: fix(i.href), children: i.children?.map((c) => ({ ...c, href: fix(c.href) })) }));
@@ -54,6 +56,24 @@ const [lead, ...rest] = posts;
         <Reveal client:visible><p class="eyebrow">All articles</p></Reveal>
         <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">Read more</h2></Reveal>
         <div class="mt-10"><BlogGrid client:load posts={rest} /></div>
+      </div>
+    </section>
+
+    <!-- Older articles by topic -->
+    <section class="bg-cream-100 py-20 sm:py-28">
+      <div class="container-x">
+        <p class="eyebrow">Article library</p>
+        <h2 class="mt-4 text-4xl sm:text-5xl">Browse all articles by topic</h2>
+        <div class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
+          {topics.map((t) => (
+            <div>
+              <h3 class="text-2xl">{t.label}</h3>
+              <ul class="mt-4 space-y-2">
+                {t.items.map((a) => <li><a href={`/${a.slug}/`} class="text-forest-900 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700">{a.title}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
