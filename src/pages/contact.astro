@@ -1,4 +1,6 @@
 ---
+import { locationPages } from '../data/locationPages';
+const hoursFor = (name: string) => { const d = locationPages.find((x) => x.name === name)?.hours.filter((h) => h.open); if (!d?.length) return ''; const t = (v: string) => { const [h, m] = v.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; }; const groups: string[] = []; d.forEach((h) => { const r = `${t(h.open!)} to ${t(h.close!)}`; const g = groups.find((x) => x.endsWith('|' + r)); if (g) groups[groups.indexOf(g)] = g.replace(/^([^|]*?)(?: to [A-Za-z]+)?\|/, (_, a) => `${a.split(' to ')[0]} to ${h.day.slice(0, 3)}|`); else groups.push(`${h.day.slice(0, 3)}|${r}`); }); return groups.map((g) => g.replace('|', ': ')).join(' · '); };
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/islands/Header.tsx';
 import CornerMark from '../components/CornerMark.astro';
@@ -66,7 +68,8 @@ const pages: Record<string, string> = { 'Upper East Side': '/locations/upper-eas
                 <article class="flex w-full flex-col rounded-xl border border-sand-300/70 bg-cream-100 p-7">
                   <p class="eyebrow">{l.area}</p>
                   <h3 class="mt-3 text-2xl text-forest-900">{l.name}</h3>
-                  <address class="mt-3 flex-1 not-italic text-ink-muted">{l.lines.join(', ')}</address>
+                  <address class="mt-3 not-italic text-ink-muted">{l.lines.join(', ')}</address>
+                  <p class="mt-3 flex-1 text-sm text-ink-muted">{hoursFor(l.name)}</p>
                   <div class="mt-6 grid gap-3">
                     <a href={mapsUrl(l)} class="btn-primary justify-center">Get directions</a>
                     {pages[l.name] ? <a href={pages[l.name]} class="btn-outline justify-center">Clinic page</a> : <a href={site.phoneHref} class="btn-outline justify-center">Call us</a>}
