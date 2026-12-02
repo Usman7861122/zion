@@ -1,0 +1,14 @@
+---
+// Template for the older articles. A server script fills in the __PLACEHOLDERS__. Not for visitors: noindex, not in the sitemap.
+import PageShell from '../../components/PageShell.astro';
+---
+<PageShell title="__TITLE__" description="__DESC__" crumb="Article" eyebrow="From our blog" h1="__H1__" noindex={true}>
+  <section class="bg-cream-50 py-16 sm:py-24">
+    <div class="container-x">
+      <article class="article-body mx-auto max-w-3xl text-lg leading-relaxed text-ink-muted [&_a]:text-forest-900 [&_a]:underline [&_a]:decoration-gold-500 [&_a]:underline-offset-4 [&_a:hover]:text-gold-700 [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-3xl [&_h2]:text-forest-900 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:text-forest-900 [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl [&_li]:mt-2 [&_ol]:ml-6 [&_ol]:list-decimal [&_p]:mt-4 [&_strong]:text-forest-900 [&_ul]:ml-6 [&_ul]:list-disc">
+        <!--ZION-BODY-->__BODY__<!--/ZION-BODY-->
+      </article>
+      <div class="mx-auto mt-14 flex max-w-3xl flex-wrap gap-3"><a href="/contact/" class="btn-primary min-w-[12.5rem] justify-center">Book an appointment</a><a href="/blog/" class="btn-outline min-w-[12.5rem] justify-center">More articles</a></div>
+    </div>
+  </section>
+</PageShell>

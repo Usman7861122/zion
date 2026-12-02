@@ -40,7 +40,7 @@ export default defineConfig({
     '/services/dry-needling/upper-east-side/': '/services/dry-needling/',
     '/services/dry-needling/upper-west-side/': '/services/dry-needling/',
   },
-  integrations: [react(), sitemap({ customPages: ['https://zionpt.com/insurance/', 'https://zionpt.com/orthopedic-products/', 'https://zionpt.com/pelvic-floor-products/', 'https://zionpt.com/ehlers-danlos-syndrome-products/', 'https://zionpt.com/videos/', ...legacyArticles.map((a) => `https://zionpt.com/${a.slug}/`)] }), slashLinks()],
+  integrations: [react(), sitemap({ filter: (p) => !p.includes('/ops/'), customPages: ['https://zionpt.com/insurance/', 'https://zionpt.com/orthopedic-products/', 'https://zionpt.com/pelvic-floor-products/', 'https://zionpt.com/ehlers-danlos-syndrome-products/', 'https://zionpt.com/videos/', ...legacyArticles.map((a) => `https://zionpt.com/${a.slug}/`)] }), slashLinks()],
   build: { inlineStylesheets: 'always' },
   vite: { plugins: [tailwindcss()] },
 });
