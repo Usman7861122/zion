@@ -97,7 +97,7 @@ function Row({ item, i, active, dim, onActive }: { item: Item; i: number; active
 
         {/* arrow button */}
         <a
-          href="#contact"
+          href="/contact"
           aria-label={`Ask about ${item.title}`}
           className="hidden size-14 shrink-0 items-center justify-center self-center rounded-lg border border-cream-50/25 text-cream-50 transition-all duration-500 hover:bg-gold-300 hover:text-forest-950 focus-visible:bg-gold-300 focus-visible:text-forest-950 group-hover:border-gold-300 sm:flex"
         >

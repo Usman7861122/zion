@@ -19,7 +19,7 @@ const services = all.slice(0, 6);
       {services.map((s, i) => (
         <li>
           <Reveal client:visible delay={(i % 3) * 0.08}>
-            <a href="#contact" class="group relative block aspect-square overflow-hidden rounded-xl bg-forest-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500" aria-label={`${s.title}. ${s.text}`}>
+            <a href="/services" class="group relative block aspect-square overflow-hidden rounded-xl bg-forest-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500" aria-label={`${s.title}. ${s.text}`}>
               <img src={s.image} alt={s.alt} width="1400" height="933" loading="lazy" decoding="async"
                 class="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.12] group-focus-visible:scale-[1.12]" />
               <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/10 to-transparent"></div>
@@ -39,6 +39,6 @@ const services = all.slice(0, 6);
         </li>
       ))}
     </ul>
-    <div class="mt-16 text-center"><a href="#contact" class="btn-primary">View All Services</a></div>
+    <div class="mt-16 text-center"><a href="/services" class="btn-primary">View All Services</a></div>
   </div>
 </section>

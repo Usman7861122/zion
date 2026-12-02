@@ -8,8 +8,8 @@ export const site = {
   phoneHref: 'tel:+12123538693',
   fax: '347-507-5510',
   email: 'saul@zionpt.com',
-  // TODO: replace with the real booking link or form. Used by every "Book" button.
-  bookingUrl: '#contact',
+  // Every "Book" / "Contact" button goes to the contact page.
+  bookingUrl: '/contact',
   // TODO: connect a real form endpoint (Formspree, Resend, etc.).
   contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '',
   years: 17,
