@@ -24,6 +24,7 @@ export const legacyArticles: { slug: string; title: string; group: LegacyGroup }
   { slug: 'are-you-an-a-pooper', title: "Are You an A+ Pooper?", group: 'a' },
   { slug: 'attention-male-cyclists-10-signs-its-time-to-speak-to-a-pelvic-floor-pt', title: "Attention Male Cyclists: 10 Signs It’s Time to Speak to a Pelvic Floor PT", group: 'm' },
   { slug: 'autism-spectrum-disorder-asd', title: "Autism Spectrum Disorder (ASD)", group: 'k' },
+  { slug: 'understanding-your-vestibular-system-and-how-physical-therapy-can-help', title: "Understanding Your Vestibular System and How Physical Therapy Can Help", group: 'v' },
   { slug: 'benign-paroxysmal-positional-vertigo-bppv', title: "Benign Paroxysmal Positional Vertigo (BPPV)", group: 'v' },
   { slug: 'blood-flow-restriction-training', title: "Blood Flow Restriction Training", group: 'o' },
   { slug: 'cerebal-palsy-cp-awareness', title: "Cerebral Palsy (CP) Awareness", group: 'k' },

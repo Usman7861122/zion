@@ -11,7 +11,7 @@ interface Props { page: { slug: string; title: string; description: string; h1: 
 const { page, topic, read, service, more } = Astro.props;
 const canonical = `https://zionpt.com/${page.slug}/`;
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, mainEntityOfPage: canonical, url: canonical, image: page.feature ? new URL((page.feature.match(/src="([^"]+)"/) ?? [])[1] ?? '/images/hero/hero.webp', 'https://zionpt.com').href : undefined, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: 'https://zionpt.com/logos/zion-logo.png' } } },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, mainEntityOfPage: canonical, url: canonical, image: page.feature ? new URL((page.feature.match(/src="([^"]+)"/) ?? [])[1] ?? '/images/hero/hero.webp', 'https://zionpt.com').href : undefined, author: (page as any).author ? { '@type': 'Person', name: (page as any).author, worksFor: { '@type': 'Organization', name: site.name } } : { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: 'https://zionpt.com/logos/zion-logo.png' } } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zionpt.com/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://zionpt.com/blog/' }, { '@type': 'ListItem', position: 3, name: page.h1, item: canonical } ] },
 ];
 const fix = (h: string) => (h.startsWith('#') ? '/' + h : h);
@@ -30,7 +30,7 @@ const offices = [['Upper East Side', '/locations/upper-east-side/'], ['Upper Wes
           <nav aria-label="Breadcrumb" class="text-sm text-sand-200"><a href="/" class="hover:text-gold-300">Home</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <a href="/blog/" class="hover:text-gold-300">Blog</a> <span aria-hidden="true" class="mx-2 text-gold-300">/</span> <span>{topic}</span></nav>
           <p class="eyebrow-dark mt-8">{topic}</p>
           <h1 class="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">{page.h1}</h1>
-          <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sand-200"><span>By the Zion Physical Therapy team</span><span aria-hidden="true" class="text-gold-300">•</span><span>{read} min read</span></p>
+          <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sand-200"><span>By {(page as any).author ?? 'the Zion Physical Therapy team'}</span><span aria-hidden="true" class="text-gold-300">•</span><span>{read} min read</span></p>
           <div class="mt-8 flex flex-wrap gap-3"><a href="/contact/" class="btn-gold min-w-[12.5rem] justify-center">Book an appointment</a><a href={site.phoneHref} class="btn-outline-light min-w-[12.5rem] justify-center">Call {site.phone}</a></div>
         </div>
         <div hidden={!page.feature} class="overflow-hidden rounded-2xl border border-cream-50/10 bg-forest-950 shadow-2xl [&_img]:block [&_img]:aspect-[4/3] [&_img]:h-auto [&_img]:w-full [&_img]:object-cover"><Fragment set:html={page.feature.replace(/loading="lazy"/, 'loading="eager" fetchpriority="high"')} /></div>
