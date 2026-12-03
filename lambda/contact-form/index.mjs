@@ -4,7 +4,7 @@
 //   { action: 'submit', fields, answers, uploads, website, startedAt } -> emails the message (with the files attached) to the clinic
 // Environment variables: BUCKET, FROM_EMAIL, TO_EMAIL, ALLOWED_ORIGINS (comma list), SES_REGION (optional)
 
-import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { randomUUID } from 'node:crypto';
@@ -12,6 +12,7 @@ import { randomUUID } from 'node:crypto';
 const { BUCKET, FROM_EMAIL, TO_EMAIL, ALLOWED_ORIGINS = 'https://zionpt.com,https://www.zionpt.com' } = process.env;
 const s3 = new S3Client({});
 const ses = new SESv2Client({ region: process.env.SES_REGION || process.env.AWS_REGION });
+const recipients = (TO_EMAIL || '').split(',').map((x) => x.trim()).filter(Boolean); // one or more addresses, comma separated
 const origins = ALLOWED_ORIGINS.split(',').map((s) => s.trim());
 
 const MAX_FILES = 5;
@@ -97,7 +98,12 @@ async function submit(d) {
   const phone = oneLine(f.phone, 40);
   const location = oneLine(f.location, 80) || 'Any location or telehealth';
   const message = clean(f.message, 5000);
-  if (!name || !message || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) throw fail(400, 'Please check your name, email and message.');
+  const dob = oneLine(f.dob, 20);
+  const insuranceName = oneLine(f.insuranceName, 120);
+  const insuranceId = oneLine(f.insuranceId, 60);
+  const bodyPart = oneLine(f.bodyPart, 120);
+  const emailOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
+  if (!name || !phone || (email && !emailOk)) throw fail(400, 'Please check your name, phone and email.');
 
   const answers = (Array.isArray(d.answers) ? d.answers : []).slice(0, 30)
     .map((a) => ({ label: oneLine(a.label, 120), value: clean(a.value, 2000) })).filter((a) => a.label && a.value);
@@ -116,30 +122,36 @@ async function submit(d) {
   }
 
   const lines = [
-    'New message from the zionpt.com contact form',
+    'New appointment request from the zionpt.com booking form',
     '',
     `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || '-'}`,
+    `Phone: ${phone}`,
+    `Email: ${email || '-'}`,
+    `Date of birth: ${dob || '-'}`,
+    `Insurance: ${insuranceName || '-'}`,
+    `Insurance ID: ${insuranceId || '-'}`,
+    `Part of body being treated: ${bodyPart || '-'}`,
     `Preferred location: ${location}`,
     ...answers.map((a) => `${a.label}: ${a.value}`),
     '',
     'Message:',
-    message,
+    message || '-',
     '',
     files.length ? `Attachments: ${files.map((x) => x.name).join(', ')}` : 'Attachments: none',
     '',
-    'You can reply to this email to answer the patient.',
+    email ? 'You can reply to this email to answer the patient.' : 'No email was given. Please call the patient on the phone number above.',
   ];
   const raw = buildMime({
     from: `Zion Physical Therapy Website <${FROM_EMAIL}>`,
-    to: TO_EMAIL,
-    replyTo: `${word(name.replace(/[<>",]/g, ''))} <${email}>`,
-    subject: `Website message from ${name}`,
+    to: recipients.join(', '),
+    replyTo: email ? `${word(name.replace(/[<>",]/g, ''))} <${email}>` : undefined,
+    subject: `Appointment request from ${name}`,
     text: lines.join('\n'),
     files,
   });
-  await ses.send(new SendEmailCommand({ FromEmailAddress: FROM_EMAIL, Destination: { ToAddresses: [TO_EMAIL] }, Content: { Raw: { Data: raw } } }));
+  await ses.send(new SendEmailCommand({ FromEmailAddress: FROM_EMAIL, Destination: { ToAddresses: recipients }, Content: { Raw: { Data: raw } } }));
+  // The files now live only in the email. Remove them from storage (a 1-day bucket rule is the backup).
+  await Promise.all(keys.map((Key) => s3.send(new DeleteObjectCommand({ Bucket: BUCKET, Key })).catch(() => null)));
   return { ok: true };
 }
 
@@ -149,7 +161,7 @@ const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${Buffer.from(s, 
 function buildMime({ from, to, replyTo, subject, text, files }) {
   const boundary = `zion_${randomUUID()}`;
   const head = [
-    `From: ${from}`, `To: ${to}`, `Reply-To: ${replyTo}`, `Subject: ${word(subject)}`,
+    `From: ${from}`, `To: ${to}`, ...(replyTo ? [`Reply-To: ${replyTo}`] : []), `Subject: ${word(subject)}`,
     'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${boundary}"`, '',
   ].join('\r\n');
   const parts = [`--${boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(Buffer.from(text, 'utf8'))}`];

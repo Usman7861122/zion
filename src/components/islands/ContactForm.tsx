@@ -23,8 +23,8 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     const str = (k: string) => String(fd.get(k) ?? '');
     const next: Record<string, string> = {};
     if (!str('name').trim()) next.name = 'Please enter your name.';
-    if (!/^\S+@\S+\.\S+$/.test(str('email'))) next.email = 'Please enter a valid email, like name@example.com.';
-    if (!str('message').trim()) next.message = 'Please tell us how we can help.';
+    if (!str('phone').trim()) next.phone = 'Please enter your phone number.';
+    if (str('email').trim() && !/^\S+@\S+\.\S+$/.test(str('email').trim())) next.email = 'Please enter a valid email, like name@example.com.';
     for (const f of extraFields) if (f.required && !fd.getAll(f.name).join('').trim()) next[f.name] = 'This field is required.';
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -53,7 +53,7 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
       // 2. Then the message itself.
       await post({
         action: 'submit',
-        fields: { name: str('name'), phone: str('phone'), email: str('email'), location: str('location'), message: str('message') },
+        fields: { name: str('name'), phone: str('phone'), email: str('email'), dob: str('dob'), insuranceName: str('insuranceName'), insuranceId: str('insuranceId'), location: str('location'), bodyPart: str('bodyPart'), message: str('message') },
         answers: extraFields.map((f) => ({ label: f.label, value: fd.getAll(f.name).join(', ') })),
         uploads,
         website: str('website'), // hidden trap field: must stay empty
@@ -84,7 +84,7 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     return (
       <div role="status" className="border border-gold-500 bg-cream-50 p-10 text-center">
         <p className="text-3xl font-light">Thank you.</p>
-        <p className="mt-3 text-ink-muted">We received your message and will contact you very soon.</p>
+        <p className="mt-3 text-ink-muted">We received your request and our front desk will contact you very soon.</p>
       </div>
     );
   }
@@ -97,16 +97,17 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
         <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <div className="sm:col-span-1">
-        <label htmlFor="cf-name" className="text-sm font-semibold">Name</label>
+        <label htmlFor="cf-name" className="text-sm font-semibold">Name *</label>
         <input id="cf-name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'cf-name-err' : undefined} />
         {errors.name && <p id="cf-name-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.name}</p>}
       </div>
       <div className="sm:col-span-1">
-        <label htmlFor="cf-phone" className="text-sm font-semibold">Phone number</label>
-        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className={field} />
+        <label htmlFor="cf-phone" className="text-sm font-semibold">Phone number *</label>
+        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className={field} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'cf-phone-err' : undefined} />
+        {errors.phone && <p id="cf-phone-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.phone}</p>}
       </div>
       <div className="sm:col-span-1">
-        <label htmlFor="cf-email" className="text-sm font-semibold">Email</label>
+        <label htmlFor="cf-email" className="text-sm font-semibold">Email <span className="font-normal text-ink-muted">(optional)</span></label>
         <input id="cf-email" name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'cf-email-err' : undefined} />
         {errors.email && <p id="cf-email-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.email}</p>}
       </div>
@@ -117,10 +118,25 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
           {locations.map((l) => <option key={l}>{l}</option>)}
         </select>
       </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="cf-dob" className="text-sm font-semibold">Date of birth <span className="font-normal text-ink-muted">(optional)</span></label>
+        <input id="cf-dob" name="dob" type="date" autoComplete="bday" className={field} />
+      </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="cf-body" className="text-sm font-semibold">Part of body being treated <span className="font-normal text-ink-muted">(optional)</span></label>
+        <input id="cf-body" name="bodyPart" maxLength={120} className={field} />
+      </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="cf-ins" className="text-sm font-semibold">Insurance name <span className="font-normal text-ink-muted">(optional)</span></label>
+        <input id="cf-ins" name="insuranceName" maxLength={120} autoComplete="off" className={field} />
+      </div>
+      <div className="sm:col-span-1">
+        <label htmlFor="cf-insid" className="text-sm font-semibold">Insurance ID number <span className="font-normal text-ink-muted">(optional)</span></label>
+        <input id="cf-insid" name="insuranceId" maxLength={60} autoComplete="off" className={field} />
+      </div>
       <div className="sm:col-span-2">
-        <label htmlFor="cf-msg" className="text-sm font-semibold">Message</label>
-        <textarea id="cf-msg" name="message" rows={5} className={field} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'cf-msg-err' : undefined} />
-        {errors.message && <p id="cf-msg-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.message}</p>}
+        <label htmlFor="cf-msg" className="text-sm font-semibold">Message <span className="font-normal text-ink-muted">(optional)</span></label>
+        <textarea id="cf-msg" name="message" rows={5} className={field} />
       </div>
       {extraFields.map((f) => (
         <div key={f.name} className={f.half ? 'sm:col-span-1' : 'sm:col-span-2'}>
@@ -154,7 +170,8 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
         </div>
       ))}
       <div className="sm:col-span-2">
-        <label htmlFor="cf-files" className="text-sm font-semibold">Attach files <span className="font-normal text-ink-muted">(optional)</span></label>
+        <label htmlFor="cf-files" className="text-sm font-semibold">Upload documents <span className="font-normal text-ink-muted">(optional)</span></label>
+        <p className="mt-1 text-sm text-ink-muted">Please upload any documents you can, such as insurance card (front/back), doctor script and/or any other history you want to share.</p>
         <p id="cf-files-help" className="mt-1 text-sm text-ink-muted">{rules.label}. Up to {rules.maxFiles} files, {rules.maxMB} MB each.</p>
         <input id="cf-files" name="attachments" type="file" multiple accept={rules.accept} aria-describedby="cf-files-help" onChange={(e) => onFiles(e.target.files)}
           className="mt-3 block w-full cursor-pointer rounded-lg border border-dashed border-forest-900/30 bg-cream-50 p-4 text-sm text-forest-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-forest-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-cream-50" />
@@ -170,9 +187,10 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
           </ul>
         )}
       </div>
+      <p className="text-sm text-ink-muted sm:col-span-2">Your details and documents are sent securely to our front desk team by email. They are not stored on our website.</p>
       <div className="sm:col-span-2">
         <button type="submit" disabled={state === 'sending'} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
-          {state === 'sending' ? 'Sending…' : 'Send message'}
+          {state === 'sending' ? 'Sending…' : 'Request appointment'}
         </button>
         {state === 'error' && (
           <p role="alert" className="mt-4 text-sm text-[#9b2c2c]">

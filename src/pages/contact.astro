@@ -27,7 +27,7 @@ const pages: Record<string, string> = { 'Upper East Side': '/locations/upper-eas
         <p class="mt-6 max-w-2xl text-lg text-sand-200">Have questions or want to schedule an appointment? Our friendly team will guide you and connect you with the right physical therapist, in person or by telehealth.</p>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href={site.phoneHref} class="btn-gold min-w-[12.5rem] justify-center">Call {site.phone}</a>
-          <a href="#message" class="btn-outline-light min-w-[12.5rem] justify-center">Send a message</a>
+          <a href="#message" class="btn-outline-light min-w-[12.5rem] justify-center">Book an appointment</a>
         </div>
       </div>
     </section>
@@ -35,8 +35,8 @@ const pages: Record<string, string> = { 'Upper East Side': '/locations/upper-eas
     <section id="message" class="scroll-mt-28 bg-cream-100 py-20 sm:py-28">
       <div class="container-x grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
         <div>
-          <Reveal client:visible><p class="eyebrow">Reach us</p></Reveal>
-          <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">We would love to hear from you</h2></Reveal>
+          <Reveal client:visible><p class="eyebrow">Book an appointment</p></Reveal>
+          <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">Book your appointment</h2></Reveal>
           <ul class="mt-10 grid gap-4">
             <li class="rounded-xl border border-sand-300/70 bg-cream-50 p-6"><p class="text-sm font-medium uppercase tracking-[0.16em] text-gold-700">Call</p><a href={site.phoneHref} class="mt-2 block text-2xl font-light text-forest-900 hover:text-gold-700">{site.phone}</a></li>
             <li class="rounded-xl border border-sand-300/70 bg-cream-50 p-6"><p class="text-sm font-medium uppercase tracking-[0.16em] text-gold-700">Fax</p><p class="mt-2 text-2xl font-light text-forest-900">{site.fax}</p></li>
