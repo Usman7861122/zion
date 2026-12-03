@@ -74,6 +74,22 @@ const ld = {
       </section>
     )}
 
+    {p.articles && p.articles.length > 0 && (
+      <section class="bg-cream-100 py-16 sm:py-20">
+        <div class="container-x">
+          <p class="eyebrow">Articles by {first}</p>
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            {p.articles.map((a: { href: string; title: string }) => (
+              <a href={a.href} class="group flex items-center justify-between gap-4 rounded-2xl border border-sand-300/70 bg-cream-50 p-6 transition hover:-translate-y-1 hover:border-gold-500">
+                <span class="text-xl leading-snug text-forest-900 sm:text-2xl">{a.title}</span>
+                <span aria-hidden="true" class="text-gold-700">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     <!-- Areas of focus -->
     {p.focus && <section class="bg-cream-100 py-20 sm:py-28">
       <div class="container-x grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">

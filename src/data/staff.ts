@@ -167,6 +167,7 @@ const extra: Record<string, Extra> = {
     ],
     focus: ['Runners and athletes', 'Rehab after surgery', 'Injury prevention', 'Pelvic floor concerns'] },
   'Dr. Michael Muldoon': { slug: 'michael-muldoon', clinics: ['jersey-city'],
+    articles: [{ href: '/understanding-your-vestibular-system-and-how-physical-therapy-can-help/', title: 'Understanding Your Vestibular System and How Physical Therapy Can Help' }],
     lead: 'A New Jersey native and former All-American lacrosse player who brings an active, strength-based approach to rehab.',
     bio: [
       'Michael is a New Jersey native with a passion for movement, rehabilitation and helping people return to the activities they love. He earned a Bachelor’s degree in Biology from Oberlin College, where he played men’s lacrosse, was a two-year team captain and earned All-American honors as a midfielder.',
