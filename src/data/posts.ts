@@ -3,6 +3,16 @@ export const blogUrl = '/blog';
 
 export const posts = [
   {
+    title: 'Understanding Your Vestibular System',
+    sub: 'and how physical therapy can help with dizziness and balance',
+    excerpt: 'Room spinning when you roll over in bed? Feeling off balance in a busy store? Learn what your vestibular system does and how vestibular physical therapy can help.',
+    tag: 'Dizziness and vestibular',
+    date: 'Dec 3, 2026',
+    image: '/images/blog/vestibular-card.webp',
+    alt: 'A physical therapist watches a patient hold a lettered card during a gaze stability exercise',
+    href: '/understanding-your-vestibular-system-and-how-physical-therapy-can-help/',
+  },
+  {
     title: 'Postnatal Core Separation Assessment on the UWS',
     sub: 'Restoring your abdominal strength after childbirth',
     excerpt: 'After giving birth, many mothers notice that their midsection feels fundamentally different.',
