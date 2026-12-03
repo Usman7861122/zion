@@ -33,7 +33,15 @@ export default function HssBadge({ src }: { src: string }) {
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         className="relative rounded-2xl bg-cream-50 p-8 shadow-[0_50px_80px_-30px_rgba(0,0,0,0.65)] ring-1 ring-gold-300/40 sm:p-10"
       >
-        <img src={src} alt="HSS Rehabilitation National Network, participating location" width="600" height="260" loading="lazy" decoding="async" className="mx-auto h-auto w-full" />
+        <a href="https://www.mountsinai.org/" target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-80">
+          <img src="/logos/mount-sinai-network-color.webp" alt="Mount Sinai Trusted Rehabilitation Provider Network" width="1200" height="376" loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[17rem]" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        <div aria-hidden="true" className="my-6 border-t border-forest-900/10" />
+        <a href="https://www.hss.edu/" target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-80">
+          <img src={src} alt="HSS Rehabilitation National Network, participating location" width="1200" height="371" loading="lazy" decoding="async" className="mx-auto h-auto w-full" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
         <div className="mt-6 flex items-center justify-between border-t border-forest-900/10 pt-5 text-sm text-ink-muted">
           <span>Hospital for Special Surgery</span>
           <span className="rounded-md bg-gold-300/30 px-3 py-1 font-medium text-gold-700">Network member</span>
