@@ -68,6 +68,7 @@ const serviceHref = (slug: string) => `/services/${slug}/`;
             <li class="rounded-xl border border-sand-300/70 bg-cream-100 p-6"><p class="text-sm font-medium uppercase tracking-[0.16em] text-gold-700">Phone</p><a href={site.phoneHref} class="mt-2 block text-xl text-forest-900 hover:text-gold-700">{p.phone}</a></li>
             <li class="rounded-xl border border-sand-300/70 bg-cream-100 p-6"><p class="text-sm font-medium uppercase tracking-[0.16em] text-gold-700">Fax</p><p class="mt-2 text-xl text-forest-900">{p.fax}</p></li>
           </ul>
+          {p.hss && <p class="rounded-xl bg-forest-900 p-6 text-sand-200"><span class="block text-sm font-medium uppercase tracking-[0.16em] text-gold-300">Mount Sinai Trusted Rehabilitation Provider Network</span><span class="mt-2 block">Proud to be a participant in Mount Sinai’s Trusted Rehabilitation Provider Network.</span></p>}
           {p.hss && <p class="rounded-xl bg-forest-900 p-6 text-sand-200"><span class="block text-sm font-medium uppercase tracking-[0.16em] text-gold-300">HSS Rehabilitation Network</span><span class="mt-2 block">This clinic is a participating location of the Hospital for Special Surgery Rehabilitation National Network.</span></p>}
         </div>
       </div>
