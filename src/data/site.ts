@@ -10,6 +10,8 @@ export const site = {
   email: 'saul@zionpt.com',
   // Every "Book" / "Contact" button goes to the contact page.
   bookingUrl: '/contact',
+  // Existing patients book in the PromptEMR online scheduler.
+  returningUrl: 'https://scheduling.go.promptemr.com/onlineScheduling?s=DL&w=2589',
   // TODO: connect a real form endpoint (Formspree, Resend, etc.).
   // Lambda Function URL (public by design). Handles the form and emails saul@zionpt.com through SES.
   contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://smdhyszrcqamfthndgcuhftxvi0dlnli.lambda-url.us-east-1.on.aws/',

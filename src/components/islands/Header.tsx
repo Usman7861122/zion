@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ThemeSwitcher } from '../ui/theme-switcher';
 import { Activity, Baby, Bone, ChevronDown, HeartPulse, Info, LayoutGrid, MapPin, Phone, Syringe, Users, X } from 'lucide-react';
+import { site } from '../../data/site';
 
 type Child = { label: string; href: string; icon?: string; description?: string };
 type NavItem = { label: string; href: string; children?: Child[] };
@@ -77,7 +78,8 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-5 sm:inline-flex 2xl:!px-6">Book Appointment</a>
+          <a href={site.returningUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light hidden !min-h-11 whitespace-nowrap !px-4 md:inline-flex 2xl:!px-5">Returning Patients<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-4 md:inline-flex 2xl:!px-5">New Patients</a>
           <ThemeSwitcher />
           <button type="button" className="inline-flex size-12 items-center justify-center rounded-lg text-cream-50 xl:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
             <span className="relative block h-3.5 w-7" aria-hidden="true">
@@ -136,7 +138,8 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
                 })}
                 <div className="mt-4 flex items-center justify-between"><span className="text-sm uppercase tracking-[0.2em] text-sand-200">Theme</span><ThemeSwitcher /></div>
                 <div className="mt-6 flex flex-col gap-3">
-                  <a href={bookingUrl} onClick={() => setOpen(false)} className="btn-gold btn-book justify-center">Book Appointment</a>
+                  <a href={bookingUrl} onClick={() => setOpen(false)} className="btn-gold btn-book justify-center">New Patients</a>
+                  <a href={site.returningUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-outline-light justify-center">Returning Patients<span className="sr-only"> (opens in a new tab)</span></a>
                   <a href={phoneHref} className="btn-outline-light justify-center gap-2"><Phone aria-hidden="true" className="size-4" />{phone}</a>
                 </div>
               </nav>
