@@ -56,7 +56,6 @@ export const site = {
     { label: 'Patients', href: '/patient-resources' },
     { label: 'Testimonials', href: '/testimonials' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
   ],
 };
 
