@@ -1,4 +1,5 @@
-export type Member = { name: string; role: string; creds: string[]; bio: string; photo: string };
+import bioUpdates from './bioUpdates.json';
+export type Member = { name: string; role: string; creds: string[]; bio: string; photo: string; href?: string };
 export type Group = { id: string; label: string; short: string; blurb: string; members: Member[] };
 
 const saul: Member = {
@@ -58,3 +59,13 @@ export const team: Group[] = [
     ],
   },
 ];
+
+// Same updates as the team pages, and every photo links to the person's own page.
+const slugOf = (n: string) => n.replace(/^Dr\.\s*/, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const withProfile = new Set(Object.keys(bioUpdates).concat(['taden-gery', 'lauren-vincze', 'jacob-krasznai']));
+for (const g of team) for (const m of g.members) {
+  const slug = slugOf(m.name);
+  const u = (bioUpdates as Record<string, any>)[slug];
+  if (u) { m.name = u.name; m.creds = u.creds; if (u.role) m.role = u.role; }
+  if (withProfile.has(slug)) m.href = `/team/${slug}/`;
+}

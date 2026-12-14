@@ -1,8 +1,9 @@
+import bioUpdates from './bioUpdates.json';
 // Content follows https://zionpt.com/staff/ (names, credentials, roles and bio excerpts are word for word).
 // TODO: point `href` at the new individual profile pages when they are built (now the live site's pages).
 export type Person = { name: string; creds: string[]; role: string; places?: string; excerpt: string; photo?: string; href: string;
   /** Only people with a full profile have these. The page /team/<slug> is built for them. */
-  slug?: string; lead?: string; education?: { label: string; school: string; detail: string }[]; focus?: string[]; clinics?: string[]; bio?: string[]; };
+  slug?: string; lead?: string; education?: { label: string; school: string; detail: string }[]; focus?: string[]; clinics?: string[]; bio?: string[]; courses?: string[]; };
 export type Category = { id: string; tab: string; title: string; kicker: string; address?: string; people: Person[]; intro: string; photo: string; alt: string; points: string[] };
 
 const staci: Person = {
@@ -61,7 +62,7 @@ export const categories: Category[] = [
   },
   {
     id: 'jersey-city', tab: 'Jersey City', title: 'Jersey City', kicker: 'Jersey City, New Jersey', address: '525 Washington Blvd, 2nd Floor, inside Fitness Factory, Jersey City, NJ 07310',
-    intro: 'Right on Washington Boulevard, our Jersey City clinic offers the same one-on-one care across the river, guided by Dr. Staci Levine.', photo: '/images/real/loc-jersey.webp', alt: 'Inside the Jersey City clinic', points: ['Pelvic health', 'Orthopedic care', 'Personal plans'],
+    intro: 'Right on Washington Boulevard, our Jersey City clinic offers the same one-on-one care across the river, guided by Staci Levine.', photo: '/images/real/loc-jersey.webp', alt: 'Inside the Jersey City clinic', points: ['Pelvic health', 'Orthopedic care', 'Personal plans'],
     people: [
       staci,
       { name: 'Dr. Michael Muldoon', creds: ['DPT'], role: 'Jersey City Physical Therapist', href: '', photo: '/images/team/michael.webp',
@@ -247,4 +248,13 @@ const extra: Record<string, Extra> = {
 for (const c of categories) for (const p of c.people) {
   const e = extra[p.name];
   if (e && !p.slug) { Object.assign(p, e, { href: `/team/${e.slug}` }); }
+}
+
+// Bios, credentials, what each person treats and continuing education supplied by Saul (Google Doc "Website Info").
+for (const c of categories) for (const p of c.people) {
+  const u = (bioUpdates as Record<string, any>)[p.slug ?? ''];
+  if (!u) continue;
+  p.name = u.name; p.creds = u.creds; if (u.role) p.role = u.role;
+  p.bio = u.bio; p.focus = u.treats; p.courses = u.courses;
+  p.education = undefined; // the old degree timeline is replaced by the new bio and the course list
 }

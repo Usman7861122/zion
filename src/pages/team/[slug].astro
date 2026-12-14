@@ -24,6 +24,24 @@ const initials = p.name.replace(/^Dr\.\s*/, '').split(' ').map((w: string) => w[
 const c0 = clinics[0];
 const badge = p.creds.includes('OCS') ? { e: 'Board certified', t: 'Orthopedic Certified Specialist through the APTA' } : { e: c0 ? `${c0.tab} clinic` : 'Zion Physical Therapy', t: p.role };
 const hasCreds = p.creds.length > 0;
+// Long bios: show about 120 words, then a "Read more" toggle for the rest (plain <details>, no script needed).
+const wc = (t: string) => t.trim().split(/\s+/).length;
+let shownBio: string[] = [], moreBio: string[] = [];
+if (p.bio) {
+  const total = p.bio.reduce((n: number, t: string) => n + wc(t), 0);
+  if (total <= 190) shownBio = p.bio;
+  else {
+    let n = 0;
+    for (const t of p.bio as string[]) {
+      if (n >= 120) { moreBio.push(t); continue; }
+      const sentences = t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [t];
+      if (n + wc(t) <= 170 || sentences.length < 2) { shownBio.push(t); n += wc(t); continue; }
+      let a = '', i = 0;
+      while (i < sentences.length - 1 && n + wc(a) < 120) { a += sentences[i]; i++; }
+      shownBio.push(a.trim()); moreBio.push(sentences.slice(i).join('').trim()); n = 120;
+    }
+  }
+}
 const ld = {
   '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, url: new URL(`/team/${p.slug}/`, Astro.site).href,
   hasCredential: p.creds.map((c: string) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: c })),
@@ -68,7 +86,18 @@ const ld = {
             <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">{p.role.includes('·') ? p.role.split('·')[0].trim() : p.role}</h2></Reveal>
           </div>
           <div class="grid gap-6 text-lg leading-relaxed text-ink-muted">
-            {p.bio.map((t: string, i: number) => <Reveal client:visible delay={i * 0.08}><p>{t}</p></Reveal>)}
+            {shownBio.map((t: string, i: number) => <Reveal client:visible delay={i * 0.08}><p>{t}</p></Reveal>)}
+            {moreBio.length > 0 && (
+              <details class="group/more">
+                <summary class="btn-outline inline-flex cursor-pointer list-none justify-center [&::-webkit-details-marker]:hidden">
+                  <span class="group-open/more:hidden">Read more about {first}</span>
+                  <span class="hidden group-open/more:inline">Show less</span>
+                </summary>
+                <div class="mt-6 grid gap-6">
+                  {moreBio.map((t: string) => <p>{t}</p>)}
+                </div>
+              </details>
+            )}
           </div>
         </div>
       </section>
@@ -133,6 +162,22 @@ const ld = {
           <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">Education and training</h2></Reveal>
           <TimelineScroll client:visible items={p.education} />
         </div>
+      </div>
+    </section>}
+
+    {p.courses && p.courses.length > 0 && <section class="relative isolate overflow-hidden bg-forest-900 py-20 text-cream-50 sm:py-28">
+      <CornerMark />
+      <div class="container-x relative">
+        <Reveal client:visible><p class="eyebrow-dark">Training and credentials</p></Reveal>
+        <Reveal client:visible delay={0.08}><h2 class="mt-4 text-4xl sm:text-5xl">Continuing education</h2></Reveal>
+        <ul class="mt-12 grid gap-x-12 border-t border-cream-50/15 md:grid-cols-2">
+          {p.courses.map((c: string) => (
+            <li class="flex gap-4 border-b border-cream-50/15 py-4 text-lg font-light leading-snug text-sand-200">
+              <span aria-hidden="true" class="mt-2.5 block size-1.5 shrink-0 rounded-full bg-gold-300"></span>
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>}
 

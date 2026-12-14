@@ -52,7 +52,7 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
         <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
             <div key={item.label} className={`group relative ${item.href === '/' ? 'hidden 2xl:block' : ''}`}>
-              <a href={item.href} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2.5 text-[0.95rem] 2xl:px-3.5 font-semibold tracking-wide text-cream-50 transition-colors hover:bg-forest-800 hover:text-gold-300 group-focus-within:text-gold-300">
+              <a href={item.href} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-[0.95rem] 2xl:px-2.5 font-semibold tracking-wide text-cream-50 transition-colors hover:bg-forest-800 hover:text-gold-300 group-focus-within:text-gold-300">
                 {item.label}
                 {item.children && <ChevronDown aria-hidden="true" className="size-3.5 text-gold-300 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180" />}
               </a>
@@ -77,9 +77,9 @@ export default function Header({ nav, phone, phoneHref, bookingUrl }: Props) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <a href={site.returningUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light hidden !min-h-11 whitespace-nowrap !px-4 md:inline-flex 2xl:!px-5">Returning Patients<span className="sr-only"> (opens in a new tab)</span></a>
-          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-4 md:inline-flex 2xl:!px-5">New Patients</a>
+        <div className="flex items-center gap-2 2xl:gap-3">
+          <a href={site.returningUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light hidden !min-h-11 whitespace-nowrap !px-3 md:inline-flex 2xl:!px-4">Returning Patients<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={bookingUrl} className="btn-gold btn-book hidden !min-h-11 whitespace-nowrap !px-3 md:inline-flex 2xl:!px-4">New Patients</a>
           <ThemeSwitcher />
           <button type="button" className="inline-flex size-12 items-center justify-center rounded-lg text-cream-50 xl:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
             <span className="relative block h-3.5 w-7" aria-hidden="true">

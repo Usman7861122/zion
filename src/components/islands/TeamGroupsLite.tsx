@@ -68,7 +68,7 @@ export default function TeamGroupsLite({ groups }: { groups: Group[] }) {
           >
             {g.members.map((m, n) => (
               <li key={m.name} className="flex">
-                <article className="group flex w-full flex-col rounded-xl border border-sand-300/70 bg-cream-50 p-3 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-gold-500/70 hover:shadow-[0_30px_70px_-30px_rgba(16,33,27,0.45)] motion-reduce:hover:translate-y-0 sm:p-4">
+                <article className="group relative flex w-full flex-col rounded-xl border border-sand-300/70 bg-cream-50 p-3 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-gold-500/70 hover:shadow-[0_30px_70px_-30px_rgba(16,33,27,0.45)] motion-reduce:hover:translate-y-0 sm:p-4">
                   <div className="relative">
                     <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-sand-200">
                       <img src={m.photo} alt={`Portrait of ${m.name}`} loading="lazy" decoding="async" width="800" height="1000" className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
@@ -76,7 +76,7 @@ export default function TeamGroupsLite({ groups }: { groups: Group[] }) {
                       <span className="absolute left-4 top-4 rounded-md bg-cream-50/90 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-forest-900">{g.id === 'leadership' ? 'Leadership' : g.short}</span>
                     </div>
                   </div>
-                  <div className="flex flex-1 flex-col px-2 pb-2 pt-6 sm:px-3"><div className="flex flex-col gap-3"><h3 className={`text-2xl text-forest-900 transition-colors duration-300 group-hover:text-gold-700 ${three ? 'lg:min-h-[4.5rem]' : ''}`}>{m.name}</h3>{(
+                  <div className="flex flex-1 flex-col px-2 pb-2 pt-6 sm:px-3"><div className="flex flex-col gap-3"><h3 className={`text-2xl text-forest-900 transition-colors duration-300 group-hover:text-gold-700 ${three ? 'lg:min-h-[4.5rem]' : ''}`}>{m.href ? <a href={m.href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-700">{m.name}<span className="sr-only">, read full bio</span></a> : m.name}</h3>{(
                     <ul className="flex min-h-[3.5rem] flex-wrap content-start gap-1.5" aria-label="Credentials">
                       {m.creds.map((c) => (
                         <li key={c} className="rounded-md border border-sand-300 px-2.5 py-0.5 text-xs text-forest-800 transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-gold-300/30">{c}</li>

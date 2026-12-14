@@ -78,7 +78,7 @@ export const locationPages: LocationPage[] = [
       "Experience the difference of personalized physical therapy in Jersey City, New Jersey!",
     ],
     highlights: [
-      { title: 'Expert-led care', text: 'Guided by Dr. Staci Levine, a leader in pelvic health.' },
+      { title: 'Expert-led care', text: 'Guided by Staci Levine, a leader in pelvic health.' },
       { title: '100% one-on-one', text: 'Your therapist stays with you the whole visit.' },
       { title: 'Across from PATH', text: 'Directly across from the Newport PATH station.' },
     ],
