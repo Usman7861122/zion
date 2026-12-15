@@ -56,7 +56,7 @@ export const categories: Category[] = [
     people: [
       { name: 'Dr. Saul Zion', creds: ['DPT', 'OCS', 'Cert. SMT', 'CMP', 'CSCS', 'Advanced Hip Clinician', 'BFR Certified with Suji'], role: 'Founder and CEO · Westport, CT Physical Therapist', photo: '/images/team/saul.webp', href: 'https://zionpt.com/meet-saul/',
         excerpt: 'Saul is a graduate of the University at Buffalo where he received his Doctor of Physical Therapy degree in 2005.' },
-      { name: 'Dr. Jacob Krasznai', creds: ['DPT'], role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', href: 'https://zionpt.com/jacob-krasznai/',
+      { name: 'Dr. Jacob Krasznai', creds: ['DPT', 'CVC'], role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', href: 'https://zionpt.com/jacob-krasznai/',
         excerpt: 'Jacob Krasznai earned his Bachelor’s degree in Exercise Science and his Doctoral degree in Physical Therapy from Sacred Heart University.' },
     ],
   },

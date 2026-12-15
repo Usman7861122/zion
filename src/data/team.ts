@@ -54,7 +54,7 @@ export const team: Group[] = [
     id: 'westport', label: 'Westport, CT', short: 'Westport', blurb: 'Our Connecticut clinic, close to home.',
     members: [
       saul,
-      { name: 'Dr. Jacob Krasznai', role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', creds: ['DPT'],
+      { name: 'Dr. Jacob Krasznai', role: 'Westport Physical Therapist', photo: '/images/team/jacob.webp', creds: ['DPT', 'CVC'],
         bio: 'Earned his bachelor’s in Exercise Science and his doctorate in physical therapy at Sacred Heart University.' },
     ],
   },
