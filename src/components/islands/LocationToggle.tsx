@@ -27,7 +27,7 @@ export default function LocationToggle({ items, phone, phoneHref }: Props) {
                   onClick={() => setOpen(i)}
                   className="group flex min-h-[44px] w-full items-center gap-5 py-7 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500 sm:gap-8 sm:py-8"
                 >
-                  <span className={`w-10 text-lg font-light tabular-nums transition-colors duration-500 ${on ? 'text-gold-700' : 'text-forest-900/40'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`w-10 text-lg font-light tabular-nums transition-colors duration-500 ${on ? 'text-gold-700' : 'text-ink-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
                   <span className="flex-1">
                     <span className="eyebrow block">{l.area}</span>
                     <span className={`mt-1 block text-2xl transition-all duration-500 sm:text-4xl ${on ? 'translate-x-0 font-normal' : 'font-light text-forest-900/55 group-hover:translate-x-1 group-hover:text-forest-900'}`}>{l.name}</span>

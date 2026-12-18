@@ -14,7 +14,6 @@ export default function ElasticGallery({ items }: { items: Item[] }) {
             key={item.id}
             type="button"
             aria-pressed={on}
-            aria-label={`${item.title}. ${item.category}`}
             onMouseEnter={() => setActive(item.id)}
             onFocus={() => setActive(item.id)}
             onClick={() => setActive(item.id)}
@@ -46,7 +45,7 @@ export default function ElasticGallery({ items }: { items: Item[] }) {
             </div>
 
             {/* Inactive label */}
-            <div className={`absolute left-1/2 -translate-x-1/2 transition-all duration-500 bottom-5 md:bottom-8 ${on ? 'scale-50 opacity-0' : 'opacity-100 delay-500'}`}>
+            <div aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 transition-all duration-500 bottom-5 md:bottom-8 ${on ? 'scale-50 opacity-0' : 'opacity-100 delay-500'}`}>
               <span className="hidden whitespace-nowrap text-base font-semibold uppercase tracking-widest text-white [writing-mode:vertical-rl] md:block">{item.title}</span>
               <span className="block text-sm font-semibold text-white md:hidden">{String(i + 1).padStart(2, '0')} · {item.title}</span>
             </div>
