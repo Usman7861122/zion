@@ -20,7 +20,11 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
   const [playing, setPlaying] = useState(true);
   const [hold, setHold] = useState(false);
   const go = useCallback((n: number) => setI((n + slides.length) % slides.length), []);
-  const auto = playing && !hold && !reduce;
+  const auto = playing && !hold;
+  // Respect prefers-reduced-motion: start paused (the visitor can still press Play).
+  useEffect(() => { if (reduce) setPlaying(false); }, [reduce]);
+  // Keep the slideshow paused while the pointer is over it or focus is inside it (WCAG 2.2.2).
+  const leave = (e: React.FocusEvent<HTMLElement>) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false); };
 
   useEffect(() => {
     if (!auto) return;
@@ -32,7 +36,7 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
     <section
       id="hero" aria-roledescription="carousel" aria-label="Zion Physical Therapy highlights"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)} onBlur={() => setHold(false)}
+      onFocus={() => setHold(true)} onBlur={leave}
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-forest-950"
     >
       {/* Photos (right side on desktop, fading into the dark on the left) */}
@@ -53,7 +57,7 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-950 via-forest-950/70 to-transparent lg:via-forest-950/30" aria-hidden="true" />
 
       {/* Text */}
-      <div className="container-x relative flex flex-1 items-center pb-48 pt-32 lg:pb-36 lg:pt-40">
+      <div role="group" aria-roledescription="slide" aria-label={`Slide ${i + 1} of ${slides.length}: ${slides[i].label}`} className="container-x relative flex flex-1 items-center pb-48 pt-32 lg:pb-36 lg:pt-40">
         <div className="max-w-2xl">
           <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow-dark">
             Manhattan · Jersey City · Westport
@@ -99,11 +103,11 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
       {/* Slide controls */}
       <div className="container-x absolute inset-x-0 bottom-0 z-10 pb-20 lg:pb-10">
         <div className="flex items-end justify-between gap-6">
-          <div role="tablist" aria-label="Choose a slide" className="grid min-w-0 max-w-2xl flex-1 grid-cols-4 gap-3">
+          <div role="group" aria-label="Choose a slide" className="grid min-w-0 max-w-2xl flex-1 grid-cols-4 gap-3">
             {slides.map((s, n) => (
-              <button key={s.label} type="button" role="tab" aria-selected={n === i} aria-label={`Slide ${n + 1}: ${s.label}`} onClick={() => go(n)} className="group text-left">
+              <button key={s.label} type="button" aria-current={n === i ? 'true' : undefined} onClick={() => go(n)} className="group text-left">
                 <span className={`block text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${n === i ? 'text-gold-300' : 'text-sand-300 group-hover:text-cream-50'}`}>
-                  <span className="mr-2 text-[0.7rem]">0{n + 1}</span><span className="hidden sm:inline">{s.label}</span>
+                  <span className="mr-2 text-[0.7rem]">0{n + 1}</span>{' '}<span className="sr-only sm:not-sr-only sm:inline">{s.label}</span><span className="sr-only">, slide {n + 1} of {slides.length}</span>
                 </span>
                 <span className="mt-3 block h-0.5 w-full overflow-hidden rounded-full bg-cream-50/20">
                   <span
@@ -116,15 +120,15 @@ export default function HeroSlider({ phone, phoneHref, bookingUrl }: Props) {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300">
+            <button type="button" onClick={() => { setPlaying((p) => !p); setHold(false); }} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300">
               {playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
             </button>
-            <button type="button" onClick={() => go(i - 1)} aria-label="Previous slide" className="hidden sm:inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300"><ChevronLeft aria-hidden="true" className="size-5" /></button>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Next slide" className="hidden sm:inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300"><ChevronRight aria-hidden="true" className="size-5" /></button>
+            <button type="button" onClick={() => go(i - 1)} aria-label="Previous slide" className="inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300"><ChevronLeft aria-hidden="true" className="size-5" /></button>
+            <button type="button" onClick={() => go(i + 1)} aria-label="Next slide" className="inline-flex size-11 items-center justify-center rounded-full border border-cream-50/30 text-cream-50 transition-colors hover:border-gold-300 hover:text-gold-300"><ChevronRight aria-hidden="true" className="size-5" /></button>
           </div>
         </div>
       </div>
-      <p className="sr-only" aria-live="polite">Slide {i + 1} of {slides.length}: {slides[i].alt}</p>
+      <p className="sr-only" aria-live={auto ? 'off' : 'polite'}>Slide {i + 1} of {slides.length}: {slides[i].alt}</p>
     </section>
   );
 }

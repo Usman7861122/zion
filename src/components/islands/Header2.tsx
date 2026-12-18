@@ -30,6 +30,7 @@ const intro: Record<string, { title: string; text: string; cta: string }> = {
 
 export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
   const [open, setOpen] = useState(false);
+  const [ddClosed, setDdClosed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [acc, setAcc] = useState<string | null>(null);
   const reduce = useReducedMotion();
@@ -42,7 +43,16 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      // Desktop dropdowns: Esc closes the open one and returns focus to its top link (WCAG 1.4.13).
+      const g = (document.activeElement as HTMLElement | null)?.closest('nav[aria-label="Main"] > div');
+      if (g) {
+        (g.querySelector(':scope > a') as HTMLElement | null)?.focus();
+        setDdClosed(true);
+      }
+    };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [open]);
@@ -55,7 +65,7 @@ export default function Header2({ nav, phone, phoneHref, bookingUrl }: Props) {
         </a>
 
         {/* Desktop menu: each item with children opens a card panel */}
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" data-dd-closed={ddClosed ? "" : undefined} onMouseOver={() => ddClosed && setDdClosed(false)} onKeyDown={(e) => e.key === "Tab" && ddClosed && setDdClosed(false)} className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
             <div key={item.label} className={`group ${item.href === '/' ? 'hidden 2xl:block' : ''}`}>
               <a href={item.href} className="relative inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-[0.95rem] 2xl:px-2.5 font-semibold tracking-wide text-cream-50 transition-colors hover:text-gold-300 group-focus-within:text-gold-300">

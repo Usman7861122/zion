@@ -8,6 +8,9 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
 const field =
   'mt-2 block min-h-12 w-full rounded-lg border border-forest-900/25 bg-cream-50 px-4 py-3 text-forest-900 transition-colors placeholder:text-ink-muted/60 focus:border-forest-900';
 
+const Req = () => <span className="font-normal text-ink-muted"> (required)</span>;
+const errCls = 'mt-2 text-sm text-[#9b2c2c]';
+
 export default function ContactForm({ endpoint, locations, extraFields = [], rules }: Props) {
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState('');
@@ -27,7 +30,12 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
     if (str('email').trim() && !/^\S+@\S+\.\S+$/.test(str('email').trim())) next.email = 'Please enter a valid email, like name@example.com.';
     for (const f of extraFields) if (f.required && !fd.getAll(f.name).join('').trim()) next[f.name] = 'This field is required.';
     setErrors(next);
-    if (Object.keys(next).length) return;
+    const firstBad = Object.keys(next)[0];
+    if (firstBad) {
+      // Move keyboard / screen reader focus to the first field that needs attention.
+      requestAnimationFrame(() => form.querySelector<HTMLElement>(`[name="${firstBad}"]`)?.focus());
+      return;
+    }
 
     if (!endpoint) {
       setState('error');
@@ -96,20 +104,21 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
         <label htmlFor="cf-website">Leave this field empty</label>
         <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
+      <p className="text-sm text-ink-muted sm:col-span-2">Fields marked “(required)” must be filled in. All other fields are optional.</p>
       <div className="sm:col-span-1">
-        <label htmlFor="cf-name" className="text-sm font-semibold">Name *</label>
-        <input id="cf-name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'cf-name-err' : undefined} />
-        {errors.name && <p id="cf-name-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.name}</p>}
+        <label htmlFor="cf-name" className="text-sm font-semibold">Name<Req /></label>
+        <input id="cf-name" name="name" autoComplete="name" required aria-required="true" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'cf-name-err' : undefined} />
+        {errors.name && <p id="cf-name-err" className={errCls}>{errors.name}</p>}
       </div>
       <div className="sm:col-span-1">
-        <label htmlFor="cf-phone" className="text-sm font-semibold">Phone number *</label>
-        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className={field} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'cf-phone-err' : undefined} />
-        {errors.phone && <p id="cf-phone-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.phone}</p>}
+        <label htmlFor="cf-phone" className="text-sm font-semibold">Phone number<Req /></label>
+        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" required aria-required="true" className={field} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'cf-phone-err' : undefined} />
+        {errors.phone && <p id="cf-phone-err" className={errCls}>{errors.phone}</p>}
       </div>
       <div className="sm:col-span-1">
         <label htmlFor="cf-email" className="text-sm font-semibold">Email <span className="font-normal text-ink-muted">(optional)</span></label>
         <input id="cf-email" name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'cf-email-err' : undefined} />
-        {errors.email && <p id="cf-email-err" className="mt-2 text-sm text-[#9b2c2c]">{errors.email}</p>}
+        {errors.email && <p id="cf-email-err" className={errCls}>{errors.email}</p>}
       </div>
       <div className="sm:col-span-1">
         <label htmlFor="cf-loc" className="text-sm font-semibold">Preferred location</label>
@@ -141,8 +150,8 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
       {extraFields.map((f) => (
         <div key={f.name} className={f.half ? 'sm:col-span-1' : 'sm:col-span-2'}>
           {f.type === 'radio' || f.type === 'checkbox' ? (
-            <fieldset>
-              <legend className="text-sm font-semibold">{f.label}{f.required ? ' *' : ''}</legend>
+            <fieldset aria-describedby={errors[f.name] ? `cf-${f.name}-err` : undefined}>
+              <legend className="text-sm font-semibold">{f.label}{f.required && <Req />}</legend>
               <div className="mt-3 grid gap-2">
                 {(f.options ?? []).map((o) => (
                   <label key={o} className="flex items-center gap-3 text-forest-900">
@@ -153,29 +162,29 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
             </fieldset>
           ) : (
             <>
-              <label htmlFor={`cf-${f.name}`} className="text-sm font-semibold">{f.label}{f.required ? ' *' : ''}</label>
+              <label htmlFor={`cf-${f.name}`} className="text-sm font-semibold">{f.label}{f.required && <Req />}</label>
               {f.type === 'textarea' ? (
-                <textarea id={`cf-${f.name}`} name={f.name} rows={4} className={field} />
+                <textarea id={`cf-${f.name}`} name={f.name} rows={4} aria-required={f.required ? 'true' : undefined} aria-invalid={!!errors[f.name]} aria-describedby={errors[f.name] ? `cf-${f.name}-err` : undefined} className={field} />
               ) : f.type === 'select' ? (
-                <select id={`cf-${f.name}`} name={f.name} className={field} defaultValue="">
+                <select id={`cf-${f.name}`} name={f.name} aria-required={f.required ? 'true' : undefined} aria-invalid={!!errors[f.name]} aria-describedby={errors[f.name] ? `cf-${f.name}-err` : undefined} className={field} defaultValue="">
                   <option value="">Please choose</option>
                   {(f.options ?? []).map((o) => <option key={o}>{o}</option>)}
                 </select>
               ) : (
-                <input id={`cf-${f.name}`} name={f.name} className={field} />
+                <input id={`cf-${f.name}`} name={f.name} aria-required={f.required ? 'true' : undefined} aria-invalid={!!errors[f.name]} aria-describedby={errors[f.name] ? `cf-${f.name}-err` : undefined} className={field} />
               )}
             </>
           )}
-          {errors[f.name] && <p className="mt-2 text-sm text-[#9b2c2c]">{errors[f.name]}</p>}
+          {errors[f.name] && <p id={`cf-${f.name}-err`} className={errCls}>{errors[f.name]}</p>}
         </div>
       ))}
       <div className="sm:col-span-2">
         <label htmlFor="cf-files" className="text-sm font-semibold">Upload documents <span className="font-normal text-ink-muted">(optional)</span></label>
         <p className="mt-1 text-sm text-ink-muted">Please upload any documents you can, such as insurance card (front/back), doctor script and/or any other history you want to share.</p>
         <p id="cf-files-help" className="mt-1 text-sm text-ink-muted">{rules.label}. Up to {rules.maxFiles} files, {rules.maxMB} MB each.</p>
-        <input id="cf-files" name="attachments" type="file" multiple accept={rules.accept} aria-describedby="cf-files-help" onChange={(e) => onFiles(e.target.files)}
+        <input id="cf-files" name="attachments" type="file" multiple accept={rules.accept} aria-describedby={fileError ? 'cf-files-help cf-files-err' : 'cf-files-help'} aria-invalid={!!fileError} onChange={(e) => onFiles(e.target.files)}
           className="mt-3 block w-full cursor-pointer rounded-lg border border-dashed border-forest-900/30 bg-cream-50 p-4 text-sm text-forest-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-forest-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-cream-50" />
-        {fileError && <p role="alert" className="mt-2 text-sm text-[#9b2c2c]">{fileError}</p>}
+        {fileError && <p id="cf-files-err" role="alert" className={errCls}>{fileError}</p>}
         {files.length > 0 && (
           <ul className="mt-3 grid gap-2">
             {files.map((f, i) => (
@@ -187,9 +196,13 @@ export default function ContactForm({ endpoint, locations, extraFields = [], rul
           </ul>
         )}
       </div>
-      <p className="text-sm text-ink-muted sm:col-span-2">Your details and documents are sent securely to our front desk team by email. They are not stored on our website.</p>
+      <p className="text-sm text-ink-muted sm:col-span-2">Your details and documents are sent to our front desk team by email. They are not stored on our website.</p>
+      <p id="cf-privacy-note" className="text-sm text-forest-900 sm:col-span-2">
+        Please don’t include detailed medical information. We’ll contact you to complete intake securely. Read our{' '}
+        <a href="/privacy-policy/" className="font-medium underline underline-offset-2">Privacy Policy</a>.
+      </p>
       <div className="sm:col-span-2">
-        <button type="submit" disabled={state === 'sending'} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+        <button type="submit" disabled={state === 'sending'} aria-describedby="cf-privacy-note" className="btn-primary w-full disabled:opacity-60 sm:w-auto">
           {state === 'sending' ? 'Sending…' : 'Request appointment'}
         </button>
         {state === 'error' && (

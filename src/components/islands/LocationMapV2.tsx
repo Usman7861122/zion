@@ -43,7 +43,7 @@ export default function LocationMapV2({ items, phone, phoneHref, badge = true }:
                     onClick={() => setOpen(i)}
                     className="group flex min-h-[44px] w-full items-center gap-4 px-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold-500 sm:gap-6 sm:px-7 sm:py-6"
                   >
-                    <span className={`w-9 text-lg font-light tabular-nums transition-colors duration-500 ${on ? 'text-gold-700' : 'text-forest-900/40'}`}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={`w-9 text-lg font-light tabular-nums transition-colors duration-500 ${on ? 'text-gold-700' : 'text-ink-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
                     <span className="flex-1">
                       <span className="eyebrow block">{l.area}</span>
                       <span className={`mt-1 block text-2xl transition-all duration-500 sm:text-3xl ${on ? 'font-normal' : 'font-light text-forest-900/60 group-hover:translate-x-1 group-hover:text-forest-900'}`}>{l.name}</span>

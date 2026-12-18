@@ -48,7 +48,7 @@ export default function TimelineScroll({ items }: { items: Item[] }) {
             >
               <span className={`size-2 rounded-full transition-all duration-500 ${on ? 'bg-gold-300' : 'bg-gold-300/25'}`} />
             </span>
-            <div className={`transition-all duration-700 ease-out ${on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-30'} motion-reduce:translate-y-0 motion-reduce:opacity-100`}>
+            <div className={`transition-all duration-700 ease-out ${on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-70'} motion-reduce:translate-y-0 motion-reduce:opacity-100`}>
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-300">{e.label}</p>
               <h3 className="mt-2 text-2xl text-cream-50">{e.school}</h3>
               <p className="mt-2 text-sand-200">{e.detail}</p>

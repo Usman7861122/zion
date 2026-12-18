@@ -5,6 +5,9 @@ import { site } from '../data/site';
 ---
 <PageShell title="Notice of Privacy Practices (HIPAA) | Zion Physical Therapy" description="How Zion Physical Therapy may use and share your health information, and how you can get access to it." crumb="Notice of Privacy Practices" eyebrow="Legal" h1="Notice of Privacy Practices" lede="This notice describes how health information about you may be used and shared, and how you can get access to it. Please review it carefully." cta={false}>
   <Prose updated="October 26, 2026">
+    <!-- TODO (client): confirm the effective date and fill in the Privacy Officer details below before this page goes live. -->
+    <p class="rounded-xl border border-gold-500/50 bg-cream-100 px-5 py-4 text-forest-900"><strong>Effective date:</strong> <span data-todo>TODO: client to confirm the effective date</span></p>
+
     <h2>Our duties</h2>
     <p>We are required by law to keep your protected health information private, to give you this notice, and to follow the terms of the notice currently in effect. We will tell you if there is a breach that affects your information.</p>
 
@@ -33,6 +36,14 @@ import { site } from '../data/site';
 
     <h2>Changes to this notice</h2>
     <p>We may change this notice and the change may apply to information we already hold. The current notice is always available on this page and at our clinics.</p>
+
+    <h2>Privacy Officer</h2>
+    <p>Our Privacy Officer handles privacy questions, requests to use your rights, and complaints.</p>
+    <div class="not-legal mt-4 rounded-xl border border-forest-900/15 bg-cream-100 p-6 text-forest-900">
+      <p><strong>Name:</strong> <span data-todo>TODO: client to add the Privacy Officer’s name</span></p>
+      <p class="mt-2"><strong>Phone:</strong> <span data-todo>TODO: client to add phone number</span></p>
+      <p class="mt-2"><strong>Email:</strong> <span data-todo>TODO: client to add email address</span></p>
+    </div>
 
     <h2>Contact</h2>
     <p>To use your rights or ask a question, call <a href={site.phoneHref}>{site.phone}</a> or visit any of our <a href="/locations">clinics</a>. Our website practices are described in our <a href="/privacy-policy">Privacy Policy</a>.</p>

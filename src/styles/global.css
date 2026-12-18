@@ -82,6 +82,10 @@
 .dark .text-forest-900\/60, .dark .text-forest-900\/40 { color: rgb(248 247 244 / 0.6); }
 .dark .text-ink-muted, .dark .text-ink-muted\/70 { color: var(--color-sand-300); }
 .dark .text-gold-700, .dark .text-gold-500 { color: var(--color-gold-300); }
+/* Dark mode: headings and links in long-form text, and eyebrows, were too dark to read (contrast 1:1 to 2.8:1). */
+.dark .eyebrow { color: var(--color-gold-300); }
+@media (min-width: 1024px) { .dark .lg\:text-forest-900 { color: var(--color-cream-50); } }
+.dark .article-body :is(h2, h3, h4, a, strong), .dark .legal :is(h2, a) { color: var(--color-cream-50); }
 .dark .text-gold-700\/20 { color: rgb(214 193 119 / 0.2); }
 
 .dark .border-sand-300, .dark .border-sand-300\/70 { border-color: rgb(248 247 244 / 0.16); }
@@ -123,3 +127,6 @@
 @media (prefers-reduced-motion: reduce) { .btn-book::after { animation: none; background: var(--color-gold-300); } }
 
 @keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Main menu: Esc hides the open dropdown until the next Tab or mouse move. */
+nav[data-dd-closed] > div > div { visibility: hidden !important; opacity: 0 !important; }
