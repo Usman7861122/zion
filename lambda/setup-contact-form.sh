@@ -5,7 +5,7 @@ set -euo pipefail
 
 DOMAIN="CHANGE-ME.com"     # <-- the domain that is already verified in SES (example: example.com)
 REGION="us-east-1"          # <-- the AWS region where that SES domain lives
-TO="saul@zionpt.com"        # <-- where the messages go
+TO="frontdesk@zionpt.com,intake@zionpt.com"   # <-- where the messages go (comma separated)
 
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="zion-form-uploads-$ACCOUNT"
